@@ -7402,6 +7402,30 @@
       },
       "tpl_training_content": "胸 三头 肩中束 一",
       "tpl_j2eudg": 78.1
+    },
+    "2026-12-03": {
+      "tpl_training": {
+        "sessions": 1,
+        "minutes": 48.8,
+        "calories": 338,
+        "volume": 10602,
+        "sets": 21,
+        "reps": 262,
+        "distance": 0,
+        "chestVolume": 0,
+        "backVolume": 7452,
+        "legsVolume": 0,
+        "shoulderVolume": 3150,
+        "armsVolume": 0,
+        "chestSets": 0,
+        "backSets": 13,
+        "legsSets": 0,
+        "shoulderSets": 4,
+        "armsSets": 0,
+        "coreSets": 4
+      },
+      "tpl_training_content": "背 肩后束 一",
+      "tpl_j2eudg": 77.85
     }
   },
   "chartTemplates": []
