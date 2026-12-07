@@ -7429,6 +7429,78 @@
     },
     "2026-12-04": {
       "tpl_j2eudg": 78.05
+    },
+    "2026-12-05": {
+      "tpl_training": {
+        "sessions": 1,
+        "minutes": 66.3,
+        "calories": 564,
+        "volume": 17600,
+        "sets": 21,
+        "reps": 312,
+        "distance": 0,
+        "chestVolume": 0,
+        "backVolume": 0,
+        "legsVolume": 17600,
+        "shoulderVolume": 0,
+        "armsVolume": 0,
+        "chestSets": 0,
+        "backSets": 0,
+        "legsSets": 17,
+        "shoulderSets": 0,
+        "armsSets": 0,
+        "coreSets": 4
+      },
+      "tpl_training_content": "腿臀 一",
+      "tpl_j2eudg": 77.05
+    },
+    "2026-12-06": {
+      "tpl_training": {
+        "sessions": 1,
+        "minutes": 47.7,
+        "calories": 503,
+        "volume": 0,
+        "sets": 6,
+        "reps": 2763,
+        "distance": 0,
+        "chestVolume": 0,
+        "backVolume": 0,
+        "legsVolume": 0,
+        "shoulderVolume": 0,
+        "armsVolume": 0,
+        "chestSets": 0,
+        "backSets": 0,
+        "legsSets": 0,
+        "shoulderSets": 0,
+        "armsSets": 0,
+        "coreSets": 4
+      },
+      "tpl_training_content": "爬楼机",
+      "tpl_j2eudg": 77.2
+    },
+    "2026-12-07": {
+      "tpl_training": {
+        "sessions": 1,
+        "minutes": 42.6,
+        "calories": 330,
+        "volume": 4710,
+        "sets": 19,
+        "reps": 201,
+        "distance": 0,
+        "chestVolume": 3720,
+        "backVolume": 0,
+        "legsVolume": 0,
+        "shoulderVolume": 450,
+        "armsVolume": 540,
+        "chestSets": 9,
+        "backSets": 0,
+        "legsSets": 0,
+        "shoulderSets": 3,
+        "armsSets": 3,
+        "coreSets": 4
+      },
+      "tpl_training_content": "胸 二头 肩中束 二",
+      "tpl_j2eudg": 77.6
     }
   },
   "chartTemplates": []
