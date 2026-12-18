@@ -7784,7 +7784,29 @@
         "carbs": 194.47,
         "protein": 139.53,
         "fat": 73.93
-      }
+      },
+      "tpl_training": {
+        "sessions": 1,
+        "minutes": 44.9,
+        "calories": 360,
+        "volume": 4685,
+        "sets": 19,
+        "reps": 208,
+        "distance": 0,
+        "chestVolume": 3680,
+        "backVolume": 0,
+        "legsVolume": 0,
+        "shoulderVolume": 420,
+        "armsVolume": 585,
+        "chestSets": 9,
+        "backSets": 0,
+        "legsSets": 0,
+        "shoulderSets": 3,
+        "armsSets": 3,
+        "coreSets": 4
+      },
+      "tpl_training_content": "胸 二头 肩中束 二",
+      "tpl_j2eudg": 75.95
     }
   },
   "chartTemplates": []
