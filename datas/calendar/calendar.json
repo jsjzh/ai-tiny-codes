@@ -7807,6 +7807,57 @@
       },
       "tpl_training_content": "胸 二头 肩中束 二",
       "tpl_j2eudg": 75.95
+    },
+    "2026-12-19": {
+      "tpl_training": {
+        "sessions": 2,
+        "minutes": 83.1,
+        "calories": 672,
+        "volume": 9273,
+        "sets": 26,
+        "reps": 2176,
+        "distance": 0,
+        "chestVolume": 0,
+        "backVolume": 6723,
+        "legsVolume": 0,
+        "shoulderVolume": 2550,
+        "armsVolume": 0,
+        "chestSets": 0,
+        "backSets": 13,
+        "legsSets": 0,
+        "shoulderSets": 3,
+        "armsSets": 0,
+        "coreSets": 8
+      },
+      "tpl_training_content": "背 肩后束 二 / 爬楼机",
+      "tpl_j2eudg": 75.3
+    },
+    "2026-12-21": {
+      "tpl_training": {
+        "sessions": 1,
+        "minutes": 46.9,
+        "calories": 374,
+        "volume": 5940,
+        "sets": 23,
+        "reps": 251,
+        "distance": 0,
+        "chestVolume": 3645,
+        "backVolume": 0,
+        "legsVolume": 0,
+        "shoulderVolume": 360,
+        "armsVolume": 1935,
+        "chestSets": 10,
+        "backSets": 0,
+        "legsSets": 0,
+        "shoulderSets": 3,
+        "armsSets": 6,
+        "coreSets": 4
+      },
+      "tpl_training_content": "胸 三头 二头 肩中",
+      "tpl_j2eudg": 76.75
+    },
+    "2026-12-20": {
+      "tpl_j2eudg": 75.6
     }
   },
   "chartTemplates": []

@@ -1,10 +1,10 @@
 {
   "kind": "weight",
   "source": "keepstrong",
-  "syncedAt": "2026-12-18T02:32:21.799Z",
+  "syncedAt": "2026-12-21T02:04:04.886Z",
   "range": {
     "from": "20231016",
-    "to": "20261218"
+    "to": "20261221"
   },
   "logs": [
     {
@@ -4851,6 +4851,39 @@
       "unit": "kg",
       "time": 1797551946,
       "measuredTs": 1797551946
+    },
+    {
+      "id": "weight-5600927-88d92d76-ba10-48eb-adf7-4f44cd75959d",
+      "metric": "weight",
+      "bodyType": "",
+      "dayStr": "20261219",
+      "dayTs": 1797609600,
+      "value": 75.3,
+      "unit": "kg",
+      "time": 1797657215,
+      "measuredTs": 1797657215
+    },
+    {
+      "id": "weight-5600927-20abe20c-05a7-4f94-981f-832e15f47ec3",
+      "metric": "weight",
+      "bodyType": "",
+      "dayStr": "20261220",
+      "dayTs": 1797696000,
+      "value": 75.6,
+      "unit": "kg",
+      "time": 1797731305,
+      "measuredTs": 1797731305
+    },
+    {
+      "id": "weight-5600927-21fbd0d1-e450-4436-b052-b5770b8c055d",
+      "metric": "weight",
+      "bodyType": "",
+      "dayStr": "20261221",
+      "dayTs": 1797782400,
+      "value": 76.75,
+      "unit": "kg",
+      "time": 1797810806,
+      "measuredTs": 1797810806
     }
   ]
 }
