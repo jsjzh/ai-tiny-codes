@@ -7882,6 +7882,30 @@
       },
       "tpl_training_content": "背 肩后",
       "tpl_j2eudg": 76.1
+    },
+    "2026-12-23": {
+      "tpl_training": {
+        "sessions": 1,
+        "minutes": 55.7,
+        "calories": 424,
+        "volume": 17320,
+        "sets": 21,
+        "reps": 305,
+        "distance": 0,
+        "chestVolume": 0,
+        "backVolume": 0,
+        "legsVolume": 17320,
+        "shoulderVolume": 0,
+        "armsVolume": 0,
+        "chestSets": 0,
+        "backSets": 0,
+        "legsSets": 17,
+        "shoulderSets": 0,
+        "armsSets": 0,
+        "coreSets": 4
+      },
+      "tpl_training_content": "臀 腿",
+      "tpl_j2eudg": 75.6
     }
   },
   "chartTemplates": []

@@ -1,10 +1,10 @@
 {
   "kind": "weight",
   "source": "keepstrong",
-  "syncedAt": "2026-12-22T01:44:20.169Z",
+  "syncedAt": "2026-12-23T01:37:14.927Z",
   "range": {
     "from": "20231016",
-    "to": "20261222"
+    "to": "20261223"
   },
   "logs": [
     {
@@ -4895,6 +4895,17 @@
       "unit": "kg",
       "time": 1797897747,
       "measuredTs": 1797897747
+    },
+    {
+      "id": "weight-5600927-c65b4311-b3f4-44e0-8d1e-70a270061184",
+      "metric": "weight",
+      "bodyType": "",
+      "dayStr": "20261223",
+      "dayTs": 1797955200,
+      "value": 75.6,
+      "unit": "kg",
+      "time": 1797984258,
+      "measuredTs": 1797984258
     }
   ]
 }
