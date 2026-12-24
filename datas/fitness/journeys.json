@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "journeys": [
+    {
+      "id": "cut:2026-08-01:96.8:75",
+      "kind": "cut",
+      "planName": "plan-96.8-75-2026-08-01",
+      "startedOn": "2026-08-01",
+      "shownMilestones": [
+        "progress:25",
+        "progress:50",
+        "progress:75",
+        "progress:90"
+      ]
+    }
+  ],
+  "checkins": [
+    {
+      "id": "cut:2026-08-01:96.8:75:2026-12-24",
+      "journeyId": "cut:2026-08-01:96.8:75",
+      "date": "2026-12-24",
+      "facts": {
+        "weightKg": 75.3,
+        "ma7": 75.8,
+        "deltaKg": 0.3,
+        "trendKgPerWeek": 0.8,
+        "targetDistanceKg": 0.8,
+        "baselineDeltaKg": null,
+        "progressPct": 96.33
+      },
+      "verdict": {
+        "key": "cut-overdue",
+        "title": "已经超过计划日",
+        "summary": "近 14 天约每周下降 0.80 kg，当前 7 日均线还差 0.80 kg。",
+        "action": "先看持续趋势与执行情况，不为今天的一次读数调整方案。",
+        "tone": "attention"
+      },
+      "completedAt": "2026-12-24T05:32:07.655Z",
+      "updatedAt": "2026-12-24T06:09:20.693Z"
+    }
+  ]
+}
