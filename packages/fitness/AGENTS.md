@@ -4,13 +4,13 @@
 
 ## 运行方式（独立入口/域名）
 - `npm run calculate`：减脂周期计算（BMR → 热量 → 宏量档位 → 周/月目标 → 达成日期），并**自动落盘计划 JSON 到仓库内 `datas/fitness/plans/`**（`--no-save` 跳过；`--force` 覆盖已填 daily 的同名计划）
-- `npm run morning`：先同步体重，再用独立旅程状态生成每日晨报；只有当天有新体重才打卡（`--graduate` 确认结束减脂）
+- `npm run morning`：先同步体重并完成旅程打卡，再输出短晨报 + 原完整减脂复盘；`--brief` 只看短晨报，`--graduate` 确认结束减脂
 - `npm run checkin`：默认读取计划 JSON → 校验每日体重 → 输出完整减脂复盘（`--plan <名字>`、`--json`）；`--brief` 看晨报，`--history` 看旅程
 - `npm run dashboard`：读取 `datas/fitness/synced/weights.json`（+ 可选计划）生成网页大盘 `datas/fitness/dashboard/index.html`（含 ECharts，自包含页面）
 - `npm run sync`：从练练健身（KeepStrong）拉取数据写入仓库内 `datas/fitness/synced/<kind>.json`（默认体重、近 1 年；`--only weight|training|all`、`--days/--from/--to/--all/--dry-run/--json`），与计划**解耦**
 - calculate 支持免交互：`--input '<JSON>'` 直传数据；`--json` 输出 JSON，否则输出 cli-table3 表格
 - `npm run typecheck`：tsc --noEmit
-- `npm run test`：vitest run（同步/数据层纯函数）
+- `npm run test`：vitest run（同步/晨报旅程/数据层纯函数）
 - 饮食配比（food）**已下线入口**，待后续优化（`src/food/` 源码暂保留，不接命令）
 
 ## 目录结构与架构约定
@@ -77,8 +77,8 @@ src/utils/store.ts  # ~/.ai-tiny-codes/fitness/<name>.json 通用读写（如 la
 ## morning / journey 领域口径
 - **只有当天新体重才产生打卡**；同一天重跑幂等，后补体重更新当天快照但保留首次 `completedAt`，不会重复累计或重复发里程碑
 - 减脂/维持阶段与每日打卡独立存于 `datas/fitness/journeys.json`；计划文件和同步原始数据保持只读输入，历史不因后续修正而改写
-- 减脂晨报判断用最近 14 天回归；目标候选要求 7 日均线连续 7 个日历日达标，且最近 7 天至少 5 天记录。必须显式 `--graduate`，确认当天仍属减脂旅程，第二天创建维持旅程
-- 维持模式不设目标区间，至少 8 次记录且跨度 21 天才判断 28 天趋势；±0.25 kg/周内为稳定。只给趋势判断，不根据单日波动让人增减碳水
+- 减脂晨报判断用最近 14 天回归；默认输出短晨报后复用原 `buildTrackReport` 全部 section，`--brief` 才跳过详细表格。目标候选要求 7 日均线连续 7 个日历日达标，且最近 7 天至少 5 天记录。必须显式 `--graduate`，确认当天仍属减脂旅程，第二天创建维持旅程
+- 维持模式不设目标区间，至少 8 次记录且跨度 21 天才判断 28 天趋势；±0.25 kg/周内为稳定。默认输出维持概览表与最近 28 次打卡表；只给趋势判断，不根据单日波动让人增减碳水
 - 连续/累计 7、30、100 天与进度 25/50/75/90/100% 为一次性里程碑；`fitness:morning` 先同步，失败时不碰旅程状态
 
 ## sync / dataset 领域口径

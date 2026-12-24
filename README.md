@@ -32,7 +32,7 @@ pnpm install
 | 命令 | 说明 |
 | --- | --- |
 | `pnpm fitness:calculate` | 减脂周期计算 |
-| `pnpm fitness:morning` | 同步当天体重并输出每日晨报；当天有新体重才算打卡（`--graduate` 确认完成减脂） |
+| `pnpm fitness:morning` | 同步当天体重、完成打卡，并输出晨报 + 完整减脂复盘（`--brief` 只看短晨报、`--graduate` 确认完成减脂） |
 | `pnpm fitness:checkin` | 读取计划 JSON，校验并输出完整减脂复盘（`--brief` 不取数看晨报、`--history` 回看旅程） |
 | `pnpm fitness:sync` | 从练练健身拉取体重/训练写入 `datas/fitness/synced`（默认体重、近 1 年；`--only`/`--days`/`--all`/`--from`/`--to`/`--dry-run`） |
 | `pnpm fitness:test` | 运行 fitness 单测（同步、晨报旅程与数据层） |

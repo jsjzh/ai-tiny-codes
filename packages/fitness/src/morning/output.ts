@@ -21,7 +21,7 @@ function stripText(card: MorningCard): string {
   return card.recent.map((item) => (item.checkedIn ? "●" : "·")).join(" ");
 }
 
-function milestoneLabel(key: string): string {
+export function milestoneLabel(key: string): string {
   const [kind, raw] = key.split(":");
   const value = Number(raw);
   if (kind === "streak") return `连续打卡 ${value} 天`;

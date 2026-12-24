@@ -3,6 +3,7 @@ import dayjs from "dayjs";
 import { loadProjectEnv } from "@ai-tiny-codes/keepstrong";
 import { syncWeights } from "../src/sync";
 import { renderGraduation, renderMorningCard } from "../src/morning/output";
+import { renderMorningDetails } from "../src/morning/report";
 import { runLocalMorning } from "../src/morning/service";
 
 async function syncToday(today: string): Promise<void> {
@@ -19,10 +20,21 @@ async function syncToday(today: string): Promise<void> {
   }
 }
 
+function printResult(
+  result: Awaited<ReturnType<typeof runLocalMorning>>,
+  brief: boolean
+): void {
+  console.log("");
+  console.log(result.graduated ? renderGraduation(result.card) : renderMorningCard(result.card));
+  if (!brief) console.log(renderMorningDetails(result.card, result.state));
+  console.log("");
+}
+
 async function main(): Promise<void> {
   const today = dayjs().format("YYYY-MM-DD");
   const nowIso = new Date().toISOString();
   const graduate = process.argv.includes("--graduate");
+  const brief = process.argv.includes("--brief");
 
   loadProjectEnv();
   try {
@@ -34,15 +46,11 @@ async function main(): Promise<void> {
 
   try {
     const result = runLocalMorning({ today, nowIso, graduate });
-    console.log("");
-    console.log(result.graduated ? renderGraduation(result.card) : renderMorningCard(result.card));
-    console.log("");
+    printResult(result, brief);
   } catch (error) {
     if (graduate) {
       const daily = runLocalMorning({ today, nowIso, graduate: false });
-      console.log("");
-      console.log(renderMorningCard(daily.card));
-      console.log("");
+      printResult(daily, brief);
     }
     console.error(`✗ ${error instanceof Error ? error.message : error}`);
     process.exit(1);
