@@ -1,12 +1,13 @@
 ## 使用
 
-三个命令（仓库根）：
+常用命令（仓库根）：
 
 | 命令 | 说明 |
 | --- | --- |
 | `pnpm fitness:calculate` | 输入身体数据/目标/节奏，算热量与宏量档位、周/月目标，并生成计划 JSON（`--no-save` 可跳过；`--json` 输出 JSON） |
 | `pnpm fitness:sync` | 从**练练健身**拉取体重/训练写入仓库内 `datas/fitness/synced/`（默认体重、近 1 年；`--only weight|training|all`、`--days/--from/--to`、`--all`、`--dry-run`、`--json`） |
-| `pnpm fitness:checkin` | 读取**同步数据**（缺失时回退计划内的 `dailyWeights`），校验并输出减脂复盘（`--plan <名字>`、`--json`） |
+| `pnpm fitness:morning` | 同步当天体重并输出**每日晨报**；当天有新体重才打卡（`--graduate` 确认完成减脂） |
+| `pnpm fitness:checkin` | 读取**同步数据**（缺失时回退计划内的 `dailyWeights`），校验并输出完整减脂复盘（`--plan <名字>`、`--json`；`--brief` 看晨报、`--history` 回看旅程） |
 | `pnpm fitness:dashboard` | 生成网页**体重大盘** `datas/fitness/dashboard/index.html`（`--plan <名字>` / `--no-plan`） |
 
 > 饮食配比（food）功能当前**已下线入口**，待后续优化，暂不提供命令。
@@ -15,6 +16,7 @@
 
 - `fitness:sync` **只负责获取数据**，统一写入仓库内 `datas/fitness/synced/<kind>.json`（`weights.json` / `trainings.json`，存接口返回原样 + 元信息），任何调用方都能读
 - `fitness:checkin` **只负责消费数据**：取体重时**同步数据优先**，缺失日期再回退到计划 JSON 里的 `dailyWeights`
+- 每日打卡与旅程状态单独保存在 `datas/fitness/journeys.json`，不改写计划或原始同步数据
 - 两者通过 `datas` 解耦，不再互相依赖
 - 训练记录原始明细存 `trainings.json`；日历发布由 `pnpm calendar:sync` 负责，不反向依赖 fitness
 
@@ -35,6 +37,21 @@ pnpm fitness:sync --from 2026-08-01 --to 2026-09-23
 - 默认只拉近 1 年；训练/体重要全量时用 `--all`（体重接口近 3 年上限）
 - `trainings.json` 保留 324 条原始训练记录（动作、组、次数、重量、容量、有氧统计），供后续动作级分析
 - 同步后跑 `pnpm fitness:checkin` 出复盘；发布到日历用 `pnpm calendar:sync`
+
+### 每日晨报与打卡旅程（morning）
+
+```bash
+pnpm fitness:morning                  # 同步当天体重 → 生成晨报；今天有新体重才打卡
+pnpm fitness:morning --graduate       # 稳定达标后确认结束减脂，下一天进入长期维持
+pnpm fitness:checkin --brief          # 不取数，只看当前晨报
+pnpm fitness:checkin --history        # 在终端回看每段旅程与每日判断
+```
+
+- 晨报只展示今天值得看的几项：体重、7 日均、目标距离或长期趋势、一句判断、最近 14 天轨迹与连续/累计打卡数；完整指标仍用 `pnpm fitness:checkin`
+- 同一天重复运行只保留一次打卡，当天后补或修正体重会更新记录；没有新体重不会盖章
+- 判断只看趋势，不因单日波动改变饮食/训练建议；减脂使用最近 14 天回归，维持至少积累跨三周的 8 次记录，再用 28 天回归判断稳定、上升或下降（稳定阈值 ±0.25 kg/周）
+- 7 日均线连续 7 天达到目标、且最近 7 天至少 5 天有记录时，晨报会提示可以毕业；必须用 `--graduate` 明确确认。确认当天仍属于减脂旅程，第二天开始长期维持
+- 连续/累计打卡达到 7、30、100 天，或减脂进度达到 25/50/75/90/100% 时显示一次性里程碑
 
 ### 体重大盘（dashboard）
 
@@ -67,7 +84,8 @@ pnpm fitness:dashboard --no-plan  # 不叠加计划
 **参数**
 - `calculate`：`--no-save` 不落盘；`--json` 输出 JSON
 - `sync`：`--days`(默认 365) / `--all`(近 3 年) / `--from --to` / `--only weight` / `--dry-run` / `--json`
-- `checkin`：`--plan <名字>` 指定计划；`--json` 输出 JSON
+- `checkin`：默认完整复盘；`--plan <名字>` 指定计划；`--json` 输出 JSON；`--brief` 查看晨报；`--history` 回看旅程
+- `morning`：先同步近 1 年体重再晨报；同步失败不会修改旅程或产生打卡；`--graduate` 需要当天新体重且满足稳定达标条件
 
 > 指标以「插槽」形式注册在 `src/checkin/sections/index.ts`，增删/调整只改注册表。
 >

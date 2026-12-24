@@ -7,7 +7,7 @@
 ```
 packages/
   utils/      @ai-tiny-codes/utils      跨包公用工具（store / table / date / format）
-  fitness/    @ai-tiny-codes/fitness    减脂工具（减脂周期计算 + 打卡复盘 + 体重大盘 + 练练同步）
+  fitness/    @ai-tiny-codes/fitness    减脂工具（晨间打卡 + 减脂复盘 + 体重大盘 + 练练同步）
   money/      @ai-tiny-codes/money      攒钱计划计算器
   keepstrong/ @ai-tiny-codes/keepstrong 练练健身（KeepStrong）AI API 轻量客户端
   commute/    @ai-tiny-codes/commute    通勤方式（地铁/开车/摩托）年花费对比
@@ -32,9 +32,10 @@ pnpm install
 | 命令 | 说明 |
 | --- | --- |
 | `pnpm fitness:calculate` | 减脂周期计算 |
-| `pnpm fitness:checkin` | 读取计划 JSON，校验并输出减脂复盘 |
+| `pnpm fitness:morning` | 同步当天体重并输出每日晨报；当天有新体重才算打卡（`--graduate` 确认完成减脂） |
+| `pnpm fitness:checkin` | 读取计划 JSON，校验并输出完整减脂复盘（`--brief` 不取数看晨报、`--history` 回看旅程） |
 | `pnpm fitness:sync` | 从练练健身拉取体重/训练写入 `datas/fitness/synced`（默认体重、近 1 年；`--only`/`--days`/`--all`/`--from`/`--to`/`--dry-run`） |
-| `pnpm fitness:test` | 运行 fitness 同步与数据层单测 |
+| `pnpm fitness:test` | 运行 fitness 单测（同步、晨报旅程与数据层） |
 | `pnpm fitness:dashboard` | 生成网页大盘 `datas/fitness/dashboard/index.html`（单页两 Tab：体重大盘 / 打卡复盘；深色切换、CSV 导出） |
 | `pnpm update` | 一键刷新：`calendar:sync` + `fitness:dashboard`（体重、训练一并拉取并发布到日历） |
 | `pnpm money:calculate` | 攒钱计划计算器 |

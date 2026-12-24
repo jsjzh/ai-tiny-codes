@@ -2,9 +2,10 @@
 
 用 TypeScript 编写。仓库唯一业务说明文档是 README.md（减脂方法论来自视频总结），但架构与最新决策以本文件为准。
 
-## 运行方式（三个独立入口/域名）
+## 运行方式（独立入口/域名）
 - `npm run calculate`：减脂周期计算（BMR → 热量 → 宏量档位 → 周/月目标 → 达成日期），并**自动落盘计划 JSON 到仓库内 `datas/fitness/plans/`**（`--no-save` 跳过；`--force` 覆盖已填 daily 的同名计划）
-- `npm run checkin`：读取计划 JSON → 校验每日体重 → 输出减脂复盘（`--plan <名字>` 指定；`--json` 输出 JSON）
+- `npm run morning`：先同步体重，再用独立旅程状态生成每日晨报；只有当天有新体重才打卡（`--graduate` 确认结束减脂）
+- `npm run checkin`：默认读取计划 JSON → 校验每日体重 → 输出完整减脂复盘（`--plan <名字>`、`--json`）；`--brief` 看晨报，`--history` 看旅程
 - `npm run dashboard`：读取 `datas/fitness/synced/weights.json`（+ 可选计划）生成网页大盘 `datas/fitness/dashboard/index.html`（含 ECharts，自包含页面）
 - `npm run sync`：从练练健身（KeepStrong）拉取数据写入仓库内 `datas/fitness/synced/<kind>.json`（默认体重、近 1 年；`--only weight|training|all`、`--days/--from/--to/--all/--dry-run/--json`），与计划**解耦**
 - calculate 支持免交互：`--input '<JSON>'` 直传数据；`--json` 输出 JSON，否则输出 cli-table3 表格
@@ -14,7 +15,7 @@
 
 ## 目录结构与架构约定
 ```
-entry/calculate.ts  entry/checkin.ts  entry/sync.ts  entry/dashboard.ts   # 各自实例化 runner / 直接跑命令
+entry/calculate.ts  entry/checkin.ts  entry/morning.ts  entry/sync.ts  entry/dashboard.ts   # 各自实例化 runner / 直接跑命令
 src/core/types.ts   src/core/runner.ts   # InputPort<T>{read(argv)} / OutputPort<T>{write(result)}
                                         # createRunner(compute) —— 领域互相独立，端口可插拔
 src/calculate/      # 域名 calculate：types/input/cli · output/json|table · 纯计算逻辑
@@ -22,6 +23,8 @@ src/plan/           # 计划归档（calculate 写 / checkin 读）：types · s
 src/dataset/        # 数据层：读写 datas/fitness/synced/<kind>.json（store / weights：加载、按日期合并、weightsByDate）
 src/checkin/        # 域名 checkin：types · analyze · validate · view-model(网页 VM) · input/cli · output/json|table · style(颜色) · sections/*(输出插槽注册表)
 src/sync/           # 域名 sync：从 @ai-tiny-codes/keepstrong 拉体重/训练 → 写 datas/fitness/synced（不碰计划）
+src/journey/        # 每日旅程数据：减脂/维持阶段与打卡快照，落盘 datas/fitness/journeys.json
+src/morning/        # 域名 morning：纯状态流转 run · 趋势/判断 judge · 终端晨报/历史 output · 命令适配 service
 src/dashboard/      # 域名 dashboard：ui.ts(共享样式/helper) · build.ts(单页两 Tab 拼装：大盘 + 复盘，ECharts CDN)
 src/food/           # 域名 food：已下线入口，源码暂留待优化
 src/utils/project.ts # findProjectRoot() / datasDir()：从 cwd 上溯 pnpm-workspace.yaml 定位仓库根，计划存到仓库内
@@ -70,6 +73,13 @@ src/utils/store.ts  # ~/.ai-tiny-codes/fitness/<name>.json 通用读写（如 la
 - 覆盖率分母 = 开始日~目标日天数；超期额外记录天数单列
 - **计划落盘**：`SavePlanOutput` 直接覆盖同名计划（体重不在计划里，已移除覆盖确认/`--force`）；`OutputPort.write` 支持异步，`runner` 已 `await`
 - 输出插槽见上「约定」；阈值常量：平台期 `<0.1kg/周`、偏快 `>计划×1.5`、偏慢 `<计划×0.5`、BMI 健康区间 18.5~24.9
+
+## morning / journey 领域口径
+- **只有当天新体重才产生打卡**；同一天重跑幂等，后补体重更新当天快照但保留首次 `completedAt`，不会重复累计或重复发里程碑
+- 减脂/维持阶段与每日打卡独立存于 `datas/fitness/journeys.json`；计划文件和同步原始数据保持只读输入，历史不因后续修正而改写
+- 减脂晨报判断用最近 14 天回归；目标候选要求 7 日均线连续 7 个日历日达标，且最近 7 天至少 5 天记录。必须显式 `--graduate`，确认当天仍属减脂旅程，第二天创建维持旅程
+- 维持模式不设目标区间，至少 8 次记录且跨度 21 天才判断 28 天趋势；±0.25 kg/周内为稳定。只给趋势判断，不根据单日波动让人增减碳水
+- 连续/累计 7、30、100 天与进度 25/50/75/90/100% 为一次性里程碑；`fitness:morning` 先同步，失败时不碰旅程状态
 
 ## sync / dataset 领域口径
 - **职责分离**：`fitness:sync` 只获取数据并写入 `datas/fitness/synced/<kind>.json`，**不碰计划**；`checkin` 消费数据（synced 优先，plan 兜底）

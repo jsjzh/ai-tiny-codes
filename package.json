@@ -13,6 +13,7 @@
     "calendar:sync:dry": "pnpm --filter @ai-tiny-codes/fitness sync -- --only all --all --dry-run && pnpm --filter @ai-tiny-codes/calendar sync -- --dry-run",
     "fitness:calculate": "pnpm --filter @ai-tiny-codes/fitness calculate",
     "fitness:checkin": "pnpm --filter @ai-tiny-codes/fitness checkin",
+    "fitness:morning": "pnpm --filter @ai-tiny-codes/fitness morning",
     "fitness:sync": "pnpm --filter @ai-tiny-codes/fitness sync",
     "fitness:test": "pnpm --filter @ai-tiny-codes/fitness test",
     "fitness:dashboard": "pnpm --filter @ai-tiny-codes/fitness dashboard",
