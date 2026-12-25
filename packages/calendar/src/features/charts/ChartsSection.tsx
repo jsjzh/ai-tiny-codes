@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import dayjs from "dayjs";
 
+import { AppViewSwitch, type AppView } from "@/components/AppViewSwitch";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -63,7 +64,11 @@ function createCase(
   };
 }
 
-export function ChartsSection() {
+export function ChartsSection({
+  onViewChange,
+}: {
+  onViewChange: (view: AppView) => void;
+}) {
   const { data: calendarData } = useCalendarData();
   const {
     data: chartsData,
@@ -294,27 +299,24 @@ export function ChartsSection() {
       ref={sectionRef}
       id="charts"
       aria-label="图表"
-      className={`border-t border-rule bg-paper px-4 py-8 sm:px-6 lg:px-8 ${
+      className={`min-h-dvh bg-paper px-4 py-8 sm:px-6 lg:px-8 ${
         sectionVisible ? "motion-section-in" : ""
       }`}
     >
       <div className="mx-auto max-w-[1600px]">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-medium text-ink">图表</h1>
-            <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
-              案例保存查询条件、块和图表布局；图表数据独立存储，只读取日历事项和事件。
-            </p>
+          <div className="flex flex-wrap items-start gap-3">
+            <AppViewSwitch active="charts" onChange={onViewChange} />
+
+            <div>
+              <h1 className="text-2xl font-medium text-ink">图表</h1>
+              <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
+                案例保存查询条件、块和图表布局；图表数据独立存储，只读取日历事项和事件。
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <a
-              href="#calendar"
-              className="mr-1 text-xs font-medium text-blueprint hover:underline"
-            >
-              回到月历
-            </a>
-
             {chartsData.cases.length > 0 ? (
               <Select
                 value={activeId ?? ""}

@@ -16,15 +16,40 @@ datas/charts/charts.json
   -> ChartsSection
   -> CaseEditor / CaseCanvas
   -> BlockCard / ChartCard
+
+App（useState<AppView>）
+  -> AppViewSwitch
+     ├─ CalendarView（始终挂载，非活动 hidden）
+     └─ ChartsSection（仅 view === "charts" 时挂载，普通页面滚动）
 ```
 
 约束：
 
 - 日历和图表数据完全分开。图表只读取日历，不写 `calendar.json`。
+- 视图切换沿用 `App` 的 `useState`，不新增路由或全局状态库。`CalendarView` 保持挂载，以保留滚动锚点、选择和日历编辑上下文。
 - 图表模板只通过 `eventCode` 关联事项模板；案例通过 `eventCodes` 筛选可用模板。
 - 所有编辑先改草稿，用户确认后再 `commitData`。
 - `datas/*.json` 是仓库内持久化数据，不要写入测试假数据后提交。
 - 日期一律本地 `YYYY-MM-DD`；不要用 UTC 的 `toISOString().slice(0, 10)`。
+
+### 月历时间流与月份网格
+
+纯逻辑拆分：
+
+- `features/calendar/lib/date.ts`：`MIN_YEAR=1000`、`MAX_YEAR=9999`、本地日期键格式化/解析、今天键；支持任意四位数公历年份。
+- `features/calendar/lib/monthGrid.ts`：`getMonthLayoutInfo` / `getMonthRowCount` / `buildMonthMatrix`。用 `Date.UTC` 做日期计算，输出真实 5 或 6 行；月初月末为 `null` 空格，不显示相邻月份，不重复日期。
+- `features/calendar/lib/monthTimeline.ts`：月份索引与 `MonthView` 互转、月份高度与累计偏移、可变高度窗口、日期所在周定位、可见日期锚点、月份边界吸附、窗口 rebase、resize 后锚点恢复、时间线末尾 spacer。
+
+组件与交互：
+
+- `MonthTimeline.tsx` 只渲染 7–14 个月窗口；`useLayoutEffect` 初始测量，`ResizeObserver` 在窗口/行高变化时记录可见日期后恢复。
+- 首次打开与 `goToday()` 将今天所在周放在视口上三分之一附近；`goToMonth()` 对齐目标月份开头；顶部年月跟随阅读位置，吸附后与分隔带一致。
+- 停止滚动 150ms 后才检查吸附，阈值 `min(48px, 视口高度 8%)`；不要使用 CSS `scroll-snap`。拖选和程序化滚动期间必须抑制吸附。
+- `MonthBlock` 分隔带固定 36px；每个 `MonthBlock` 是一个 `role="grid"`，空格是 `role="gridcell" aria-disabled` 的 `div`，不参与选择。
+- 虚拟 rebase 时校正 `scrollTop`，并通过 `getFocusedMonthIndex()` 保留已聚焦日期所在月份，避免轻微滚动移除焦点。
+- `useCalendarSelection` 以日期键保存选择，不依赖 DOM 挂载；鼠标拖选通过 `[data-calendar-scroll]` 找到滚动容器，并在上/下 48px 边缘自动滚动。触摸移动超过 8px 取消点击选择。
+- 点击外部清空逻辑在 `CalendarView`，仅在月历激活时监听，排除 `[data-ignore-selection]` / grid / menu / dialog / overlay；滚动、年月跳转、切换视图都不清空选择。
+- 新增或调整时间流边界时，同步补 `monthGrid.test.ts` 与 `monthTimeline.test.ts`，至少覆盖 5/6 周、闰年、跨年、末尾 spacer、吸附阈值、双向 rebase 和锚点恢复。
 
 ## 2. 事项模板与字段
 

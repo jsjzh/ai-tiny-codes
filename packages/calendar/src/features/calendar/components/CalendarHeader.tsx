@@ -1,7 +1,7 @@
-import { useMemo } from "react";
-import dayjs from "dayjs";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, LayoutTemplate } from "lucide-react";
 
+import { AppViewSwitch, type AppView } from "@/components/AppViewSwitch";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -14,11 +14,13 @@ import {
 import { DataBackupButton } from "@/features/backup/DataBackupButton";
 import { ThemeSwitcher } from "@/features/theme/ThemeSwitcher";
 
-import { getYearOptions, MONTH_LABELS } from "../lib/date";
+import { MAX_YEAR, MIN_YEAR, MONTH_LABELS } from "../lib/date";
 
 type CalendarHeaderProps = {
   year: number;
   month: number;
+  view: AppView;
+  onViewChange: (view: AppView) => void;
   onYearChange: (year: number) => void;
   onMonthChange: (month: number) => void;
   onPrev: () => void;
@@ -27,9 +29,101 @@ type CalendarHeaderProps = {
   onOpenTemplates: () => void;
 };
 
+function parseYear(value: string): number | null {
+  if (!/^\d{4}$/.test(value)) {
+    return null;
+  }
+
+  const year = Number(value);
+
+  return year >= MIN_YEAR && year <= MAX_YEAR ? year : null;
+}
+
+function YearInput({
+  year,
+  onYearChange,
+}: {
+  year: number;
+  onYearChange: (year: number) => void;
+}) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const skipBlurRef = useRef(false);
+  const [draft, setDraft] = useState(() => String(year));
+
+  useEffect(() => {
+    setDraft(String(year));
+  }, [year]);
+
+  function applyDraft() {
+    const next = parseYear(draft);
+
+    if (next === null) {
+      setDraft(String(year));
+      return;
+    }
+
+    setDraft(String(next));
+
+    if (next !== year) {
+      onYearChange(next);
+    }
+  }
+
+  function finish(commit: boolean) {
+    skipBlurRef.current = true;
+
+    if (commit) {
+      applyDraft();
+    } else {
+      setDraft(String(year));
+    }
+
+    inputRef.current?.blur();
+  }
+
+  return (
+    <input
+      ref={inputRef}
+      type="text"
+      inputMode="numeric"
+      autoComplete="off"
+      spellCheck={false}
+      aria-label="年份"
+      title="输入 1000–9999 年，回车确认"
+      maxLength={4}
+      value={draft}
+      data-ignore-selection
+      onChange={(event) => {
+        setDraft(event.target.value.replace(/\D/g, "").slice(0, 4));
+      }}
+      onFocus={(event) => event.currentTarget.select()}
+      onKeyDown={(event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          finish(true);
+        } else if (event.key === "Escape") {
+          event.preventDefault();
+          finish(false);
+        }
+      }}
+      onBlur={() => {
+        if (skipBlurRef.current) {
+          skipBlurRef.current = false;
+          return;
+        }
+
+        applyDraft();
+      }}
+      className="w-[4.4ch] shrink-0 border-b border-transparent bg-transparent text-center font-mono text-2xl font-medium leading-none tracking-tight text-ink outline-none transition-colors hover:border-rule focus:border-blueprint sm:text-5xl"
+    />
+  );
+}
+
 export function CalendarHeader({
   year,
   month,
+  view,
+  onViewChange,
   onYearChange,
   onMonthChange,
   onPrev,
@@ -37,15 +131,32 @@ export function CalendarHeader({
   onToday,
   onOpenTemplates,
 }: CalendarHeaderProps) {
-  const years = useMemo(() => getYearOptions(year), [year]);
-  const now = dayjs();
-  const isCurrentMonth = year === now.year() && month === now.month();
-
   return (
-    <header className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 border-b border-rule bg-paper px-2 py-3 sm:gap-4 sm:px-6 sm:py-4 lg:px-8">
-      <div aria-hidden="true" />
+    <header
+      data-ignore-selection
+      className="shrink-0 border-b border-rule bg-paper px-2 py-2 sm:px-6 sm:py-3 lg:px-8"
+    >
+      <div className="flex items-center justify-between gap-2 sm:gap-4">
+        <AppViewSwitch active={view} onChange={onViewChange} />
 
-      <div className="flex flex-wrap items-center justify-center gap-x-1 gap-y-2 max-[359px]:gap-x-0.5 sm:flex-nowrap sm:gap-x-2">
+        <div className="flex shrink-0 items-center gap-1">
+          <ThemeSwitcher />
+          <DataBackupButton />
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            aria-label="事项模板"
+            className="h-8 px-2.5 max-[359px]:h-7 max-[359px]:w-7 max-[359px]:px-0 sm:h-9 sm:px-3"
+            onClick={onOpenTemplates}
+          >
+            <LayoutTemplate aria-hidden="true" className="size-4" />
+            <span className="hidden sm:inline">模板</span>
+          </Button>
+        </div>
+      </div>
+
+      <div className="mt-2 flex flex-wrap items-center justify-center gap-x-1 gap-y-1 sm:mt-1 sm:gap-x-2">
         <Button
           type="button"
           variant="ghost"
@@ -60,24 +171,7 @@ export function CalendarHeader({
           />
         </Button>
 
-        <Select
-          value={String(year)}
-          onValueChange={(value) => onYearChange(Number(value))}
-        >
-          <SelectTrigger
-            aria-label="选择年份"
-            className="font-mono text-3xl font-medium leading-none tracking-tight transition-colors hover:text-blueprint data-[state=open]:text-blueprint max-[359px]:text-2xl sm:text-5xl"
-          >
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent className="max-h-80">
-            {years.map((option) => (
-              <SelectItem key={option} value={String(option)}>
-                {option}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <YearInput year={year} onYearChange={onYearChange} />
 
         <Select
           value={String(month)}
@@ -116,29 +210,12 @@ export function CalendarHeader({
 
         <Button
           type="button"
-          variant={isCurrentMonth ? "ghost" : "default"}
-          className="whitespace-nowrap h-8 px-2 text-xs font-medium max-[359px]:h-7 max-[359px]:px-1.5 max-[359px]:text-[10px] sm:h-9 sm:px-3 sm:text-sm"
+          variant="default"
+          className="h-8 whitespace-nowrap px-2 text-xs font-medium max-[359px]:h-7 max-[359px]:px-1.5 max-[359px]:text-[10px] sm:h-9 sm:px-3 sm:text-sm"
           aria-label="回到今日"
-          disabled={isCurrentMonth}
           onClick={onToday}
         >
           回到今日
-        </Button>
-      </div>
-
-      <div className="flex items-center justify-self-end gap-1">
-        <ThemeSwitcher />
-        <DataBackupButton />
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          aria-label="事项模板"
-          className="h-8 px-2.5 max-[359px]:h-7 max-[359px]:w-7 max-[359px]:px-0 sm:h-9 sm:px-3"
-          onClick={onOpenTemplates}
-        >
-          <LayoutTemplate aria-hidden="true" className="size-4" />
-          <span className="hidden sm:inline">模板</span>
         </Button>
       </div>
     </header>
