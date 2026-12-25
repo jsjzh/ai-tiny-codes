@@ -1,6 +1,6 @@
 # 项目：日历（calendar）
 
-Vite + React + TS + Tailwind v4 + shadcn。当前完成**通用字段/公式 + 多值事项 + 全部历史案例 + 通用图表/块 + 基础分析 + 主题/动画/备份 + 练练同步**。
+Vite + React + TS + Tailwind v4 + shadcn。当前完成**双向无限月份时间流 + 独立图表视图 + 通用字段/公式 + 多值事项 + 全部历史案例 + 通用图表/块 + 基础分析 + 主题/动画/备份 + 练练同步**。
 
 扩展手册：`docs/EXTENDING.md`（字段/公式、图表系列、块规则、渲染、导入格式）。
 待办：`TODO.md`（后续增强）。
@@ -8,7 +8,7 @@ Vite + React + TS + Tailwind v4 + shadcn。当前完成**通用字段/公式 + �
 
 - `pnpm calendar:dev`：开发服务器，端口 5174，同时挂载 `/api/calendar` 和 `/api/charts`。
 - `pnpm calendar:build`：`tsc --noEmit` + Vite 构建。
-- `pnpm calendar:test`：Vitest，跑日期网格、日期区间、事件 CRUD、布局计算、数据规范化、块规则、图表数据工具、练练发布。
+- `pnpm calendar:test`：Vitest，跑日期网格、时间流定位/吸附/虚拟窗口、日期区间、事件 CRUD、布局计算、数据规范化、块规则、图表数据工具、练练发布。
 - `pnpm calendar:sync`：全量拉练练体重/训练后发布到日历；`calendar:sync:dry` 预演。
 - 根 `pnpm typecheck` 会递归执行本包 `tsc --noEmit`。
 
@@ -18,16 +18,20 @@ Vite + React + TS + Tailwind v4 + shadcn。当前完成**通用字段/公式 + �
 - 路径别名 `@/*` -> `src/*`，Vite 与 tsconfig 已同步。
 - 根 `tsconfig.json` 已 exclude `packages/calendar`，避免 CLI 包的 ES2020 lib 与本包 DOM/JSX 冲突。
 - 不引入路由或全局状态库；目前 `useState` / `useMemo` / Context 足够。
-- 日期键一律使用本地 `YYYY-MM-DD`；月份内部 0–11。
-- 网格生成逻辑放 `src/features/calendar/lib/monthGrid.ts`，保持纯函数并配单测。
-- 网格固定 6 行：月初周日再前加一周，月末周六再后加一周；自然只有 5 行时向后补一周。
-- 日期单元格是 `<button role="gridcell">`，支持 Tab / Enter / Space；不要改回只读 div。
-- 选择状态集中在 `useCalendarSelection`；Shift 区间、Ctrl/⌘ 加选、拖拽、右键锚点都在这里。
+- 日期键一律使用本地 `YYYY-MM-DD`；月份内部 0–11；年份范围为 1000–9999。
+- 月份布局在 `lib/monthGrid.ts`：按真实周数输出 5 或 6 行，非本月位置为 `null` 空格；不要显示相邻月份或补固定 6 行。
+- 时间流纯逻辑集中在 `lib/monthTimeline.ts`（月份索引/偏移、可变高度、窗口、吸附、rebase、锚点恢复）并配单测；组件只负责测量、滚动与渲染。
+- 月份时间流只虚拟渲染 7–14 个月的窗口，双向 rebase 时校正 `scrollTop`；禁止用预生成大量月份伪装无限滚动，禁止 CSS `scroll-snap`。
+- 吸附只在停止滚动 150ms 后触发，阈值 `min(48px, 视口高度 8%)`；拖选或程序化滚动期间抑制吸附。
+- 窗口或行高变化前先用 `ResizeObserver` 记录可见日期锚点，重算后恢复；已聚焦日期所在月份不能在 rebase 时被虚拟化移除。
+- 日期单元格是 `<button role="gridcell">`，支持 Tab / Enter / Space；空格是无交互 `div`，不要改回只读 div。
+- 选择状态集中在 `useCalendarSelection`，按日期键保存，不依赖单元格挂载；Shift 区间、Ctrl/⌘ 加选、拖动、右键锚点都在这里。
 - 普通点击：唯一选中项再点一次取消；多选时点某个已选日期收敛为只选该日期。
-- 点击日历以外区域清空选择：`CalendarView` 监听 document `pointerdown`，排除 grid/menu/dialog/overlay。
+- 点击日历以外区域清空选择：`CalendarView` 仅在月历视图激活时监听 document `pointerdown`，排除 `[data-ignore-selection]`、grid/menu/dialog/overlay；切换视图不算外部点击。
 - 双击和右键前调用 `ensureDateSelected`，保证目标日期处于选中态。
 - 修饰键用 `lib/platform.ts`：macOS 用 ⌘，Windows/Linux 用 Ctrl；不要用 `metaKey || ctrlKey`。
-- 切换年月会清空选择。
+- 滚动、切换年月、切换「月历 / 图表」不清空选择。
+- 触摸滑动超过 8px 阈值取消点击选择；鼠标拖选经过月历滚动容器上/下 48px 边缘自动滚动，空格不参与选区。
 
 ## 数据层
 
@@ -83,8 +87,9 @@ Vite + React + TS + Tailwind v4 + shadcn。当前完成**通用字段/公式 + �
 
 ## 日历事项展示
 
-- `MonthGrid` 用 `useLayoutEffect` + `ResizeObserver` 测量单元格尺寸，计算动态列数/行数。
-- 桌面单元格宽度 ≥170px 时两列，否则单列；行数按高度计算，最多 5 行/列。
+- `MonthTimeline` 用 `useLayoutEffect` + `ResizeObserver` 测量滚动容器，计算固定行高与 `DayCellLayout`；事项数量不能撑高单元格。
+- `MonthBlock` 分隔带 36px；每月按 5/6 行生成，首尾空位为不可交互空格。
+- 桌面单元格宽度 ≥170px 时两列，否则单列；行数按行高计算，最多 5 行/列。
 - 日期独立一行：`+N` 在左上角，日期固定在右上角；今天用浅靛蓝底 + 靛蓝日期徽章，不再写“今天”。
 - DayCell 必须是 `flex flex-col`；日期行 `shrink-0`，事项区 `flex-1`，否则内容会把日期挤到中间。
 - 日期行与事项之间保留 gap（桌面 8px、移动端 4px），和格子底部 padding 平衡。
@@ -96,8 +101,10 @@ Vite + React + TS + Tailwind v4 + shadcn。当前完成**通用字段/公式 + �
 
 ## 图表与块（通用引擎）
 
-- 图表 section 在日历下方，`#charts`，全宽；页面整体纵向滚动，首屏日历仍为 `100dvh`。
-- 图表 header：标题、说明、回到月历、案例选择、新建案例、编辑案例、图表模板；图表模板入口只在图表区，不放进日历 header。
+- 月历与图表是独立视图，由 `App` 的 `view` 状态和 `AppViewSwitch` 切换；不要新增路由或全局状态库。
+- `CalendarView` 始终挂载，非活动时 `hidden`，保留滚动位置、选择和日历编辑上下文；`ChartsSection` 只在图表视图激活时挂载。
+- 图表视图按普通页面滚动，`ChartsSection` 独立 `min-h-dvh`；不要改回接在日历下方，也不要把 ECharts 挂进月历滚动容器。
+- 图表区头部：`AppViewSwitch`、标题、说明、案例选择、新建案例、编辑案例、图表模板；图表模板入口只在图表区，不放进日历 header。
 - 无案例时显示空状态和 `新建案例` CTA；无图表模板时，新建案例里提示到上方「图表模板」创建。
 - 案例编辑器是图表区内联视图，不是弹窗；取消直接丢弃草稿，保存/另存为/删除才写盘。
 - 案例字段：`name`、`startDate`、`endDate`、`rangeMode`、`eventCodes`、`rows`、`createdAt`、`updatedAt`。
@@ -128,9 +135,11 @@ Vite + React + TS + Tailwind v4 + shadcn。当前完成**通用字段/公式 + �
 
 ## Header
 
-- 三列 grid：`‹ 年 月 ›` 和「回到今日」居中；左右切换分列年月两侧；右侧为主题 + 数据 + 模板按钮；图表不放 header。
-- 「回到今日」按钮：非本月时实心/可用，本月时 ghost + disabled。
-- 手机端模板按钮图标化；320px 下用 `max-[359px]` 紧凑尺寸，避免和模板按钮重叠。
+- 两行 header：第一行左侧 `AppViewSwitch`（月历 / 图表），右侧主题 + 数据 + 模板；第二行居中上/下月、四位数年份输入、月份选择和「回到今日」。
+- 年份输入限制 1000–9999，Enter 或 blur 提交，Escape / 非法输入恢复；不要改回年份 Select 列表。
+- 「回到今日」始终可点，触发时间流定位到今日所在周（视口上三分之一附近）。
+- 手机端模板按钮图标化；320px 下用 `max-[359px]` 紧凑尺寸，避免和视图切换/右侧按钮重叠。
+- `WeekdayHeader` 接收桌面滚动条宽度，保证 7 列与下方月份网格对齐；header 整体带 `data-ignore-selection`。
 
 ## 主题系统
 
@@ -168,7 +177,7 @@ Vite + React + TS + Tailwind v4 + shadcn。当前完成**通用字段/公式 + �
 
 ## 阶段规划
 
-1. **日历框架（已完成）**：满屏网格、固定 6 行、年月选择、上下月、回到今日、非本月淡化、相邻周上下文。
+1. **基础月历框架（已完成）**：满屏月历、年月选择、上下月、回到今日（随后由阶段 12 的双向时间流取代单月网格）。
 2. **选择与操作（已完成）**：单击 / 再次点击取消、Shift 区间、Ctrl/⌘ 点选、拖拽、点击外部清空、右键菜单、清空确认。
 3. **模板 + 数据层 + 持久化（已完成）**：模板弹窗、全局拖拽排序、颜色选择、`calendar.json`、Vite API、session draft。
 4. **编辑 + 日历事项展示 + 事件 CRUD（已完成）**：单条/多条、逐日输入、非连续日期、勾选删除、动态两列、今天浅色、清空事件。
@@ -180,9 +189,11 @@ Vite + React + TS + Tailwind v4 + shadcn。当前完成**通用字段/公式 + �
 9. **通用化重构（已完成）**：多字段/公式字段、通用图表系列、通用块聚合、全部历史、BMI/距离迁移。
 10. **基础分析预设（已完成）**：累计、月/周变化、周内平均、分布、记录热力图、记录质量。
 11. **练练同步（已完成）**：体重/训练全量拉取、原始训练明细、日汇总发布、训练模板与「训练概览」案例。
+12. **双向无限月历时间流（已完成）**：5/6 周真实月份、虚拟窗口双向 rebase、月份边界吸附、锚点恢复、触摸/拖选适配、月历/图表独立视图。
 
 ## 当前阶段
 
+- 月历为 1000–9999 年双向虚拟月份时间流，图表为独立视图；`CalendarView` 保活以恢复位置、选择和编辑上下文。
 - 通用字段/公式、多值日历、全部历史、通用图表系列、通用块聚合、基础分析预设、练练同步均已完成。
 - 图表模板与事项模板分开管理，通过 `eventCode` 关联；案例通过 `eventCodes` 过滤可用模板。
 - 所有 BMI/距离目标等旧块已迁移成公式字段 + 通用 `latest`；旧格式仍能读取。

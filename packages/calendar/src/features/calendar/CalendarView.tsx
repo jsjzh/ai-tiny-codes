@@ -1,6 +1,7 @@
-import { useEffect, useState, type MouseEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { Pencil, Trash2 } from "lucide-react";
 
+import type { AppView } from "@/components/AppViewSwitch";
 import { Button } from "@/components/ui/button";
 import {
   ContextMenu,
@@ -25,17 +26,43 @@ import {
   countEventsOnDates,
   deleteAllEventsOnDates,
 } from "@/features/calendar/data/events";
+import { cn } from "@/lib/utils";
 
 import { CalendarHeader } from "./components/CalendarHeader";
-import { MonthGrid } from "./components/MonthGrid";
+import {
+  MonthTimeline,
+  type MonthTimelineHandle,
+} from "./components/MonthTimeline";
 import { WeekdayHeader } from "./components/WeekdayHeader";
 import { useCalendarSelection } from "./hooks/useCalendarSelection";
-import { useMonthView } from "./hooks/useMonthView";
+import { getTodayDateKey, parseDateKey } from "./lib/date";
+import {
+  clampMonthIndex,
+  monthIndexToView,
+  monthViewToIndex,
+} from "./lib/monthTimeline";
+import type { MonthView } from "./types";
 
-export function CalendarView() {
+type CalendarViewProps = {
+  active: boolean;
+  view: AppView;
+  onViewChange: (view: AppView) => void;
+};
+
+function getTodayMonth(): MonthView {
+  const today = parseDateKey(getTodayDateKey());
+  return { year: today.year, month: today.month };
+}
+
+export function CalendarView({
+  active,
+  view,
+  onViewChange,
+}: CalendarViewProps) {
   const { data, commitData } = useCalendarData();
-  const { year, month, weeks, setYear, setMonth, goPrev, goNext, goToday } =
-    useMonthView();
+  const [monthView, setMonthView] = useState<MonthView>(getTodayMonth);
+  const [scrollbarWidth, setScrollbarWidth] = useState(0);
+  const timelineRef = useRef<MonthTimelineHandle>(null);
   const {
     selectedDates,
     clearSelection,
@@ -43,6 +70,7 @@ export function CalendarView() {
     handlePointerEnter,
     handleClick,
     ensureDateSelected,
+    isSelectionDragging,
   } = useCalendarSelection();
   const [editDates, setEditDates] = useState<string[] | null>(null);
   const [clearDates, setClearDates] = useState<string[] | null>(null);
@@ -50,11 +78,19 @@ export function CalendarView() {
   const [clearError, setClearError] = useState<string | null>(null);
   const [templateModalOpen, setTemplateModalOpen] = useState(false);
 
-  useEffect(() => {
-    clearSelection();
-  }, [year, month, clearSelection]);
+  const handleVisibleMonthChange = useCallback((next: MonthView) => {
+    setMonthView((current) =>
+      current.year === next.year && current.month === next.month
+        ? current
+        : next,
+    );
+  }, []);
 
   useEffect(() => {
+    if (!active) {
+      return;
+    }
+
     function handleDocumentPointerDown(event: PointerEvent) {
       if (event.button !== 0) {
         return;
@@ -82,11 +118,40 @@ export function CalendarView() {
     return () => {
       document.removeEventListener("pointerdown", handleDocumentPointerDown);
     };
-  }, [clearSelection]);
+  }, [active, clearSelection]);
 
   const selectedDateList = Array.from(selectedDates).sort();
   const selectedEventCount = countEventsOnDates(data, selectedDateList);
   const clearEventCount = clearDates ? countEventsOnDates(data, clearDates) : 0;
+
+  function jumpToMonth(next: MonthView) {
+    setMonthView(next);
+    timelineRef.current?.goToMonth(next);
+  }
+
+  function handleYearChange(year: number) {
+    jumpToMonth({ year, month: monthView.month });
+  }
+
+  function handleMonthSelect(month: number) {
+    jumpToMonth({ year: monthView.year, month });
+  }
+
+  function handlePrev() {
+    jumpToMonth(
+      monthIndexToView(clampMonthIndex(monthViewToIndex(monthView) - 1)),
+    );
+  }
+
+  function handleNext() {
+    jumpToMonth(
+      monthIndexToView(clampMonthIndex(monthViewToIndex(monthView) + 1)),
+    );
+  }
+
+  function handleToday() {
+    timelineRef.current?.goToday();
+  }
 
   function openEdit(dates: string[]) {
     setEditDates(Array.from(new Set(dates)).sort());
@@ -115,10 +180,13 @@ export function CalendarView() {
     ensureDateSelected(date);
   }
 
-  function handleDayDoubleClick(date: string) {
-    ensureDateSelected(date);
-    openEdit([date]);
-  }
+  const handleDayDoubleClick = useCallback(
+    (date: string) => {
+      ensureDateSelected(date);
+      setEditDates([date]);
+    },
+    [ensureDateSelected],
+  );
 
   async function handleConfirmClear() {
     if (!clearDates || isClearing) {
@@ -143,35 +211,42 @@ export function CalendarView() {
     <section
       id="calendar"
       aria-label="月历"
-      className="flex h-dvh flex-col overflow-hidden bg-paper"
+      className={cn(
+        "flex h-dvh flex-col overflow-hidden bg-paper",
+        !active && "hidden",
+      )}
     >
       <CalendarHeader
-        year={year}
-        month={month}
-        onYearChange={setYear}
-        onMonthChange={setMonth}
-        onPrev={goPrev}
-        onNext={goNext}
-        onToday={goToday}
+        year={monthView.year}
+        month={monthView.month}
+        view={view}
+        onViewChange={onViewChange}
+        onYearChange={handleYearChange}
+        onMonthChange={handleMonthSelect}
+        onPrev={handlePrev}
+        onNext={handleNext}
+        onToday={handleToday}
         onOpenTemplates={() => setTemplateModalOpen(true)}
       />
-      <WeekdayHeader />
+      <WeekdayHeader rightInset={scrollbarWidth} />
       <ContextMenu>
         <ContextMenuTrigger
           className="flex min-h-0 flex-1 flex-col"
           onContextMenu={handleContextMenu}
         >
-          <MonthGrid
-            weeks={weeks}
-            year={year}
-            month={month}
+          <MonthTimeline
+            ref={timelineRef}
+            active={active}
             templates={data.templates}
             events={data.events}
             selectedDates={selectedDates}
+            onMonthChange={handleVisibleMonthChange}
+            onScrollbarWidthChange={setScrollbarWidth}
             onDayPointerDown={handlePointerDown}
             onDayPointerEnter={handlePointerEnter}
             onDayClick={handleClick}
             onDayDoubleClick={handleDayDoubleClick}
+            isSelectionDragging={isSelectionDragging}
           />
         </ContextMenuTrigger>
         <ContextMenuContent>

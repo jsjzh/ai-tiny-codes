@@ -23,17 +23,39 @@ export const MONTH_LABELS = [
   "12月",
 ] as const;
 
-export const MIN_YEAR = 1970;
-export const MAX_YEAR = 2100;
+export const MIN_YEAR = 1000;
+export const MAX_YEAR = 9999;
 
-export function getYearOptions(selectedYear: number) {
-  const start = Math.min(MIN_YEAR, selectedYear);
-  const end = Math.max(MAX_YEAR, selectedYear);
-  const years: number[] = [];
+export function pad2(value: number): string {
+  return String(value).padStart(2, "0");
+}
 
-  for (let year = start; year <= end; year += 1) {
-    years.push(year);
+export function formatDateKey(
+  year: number,
+  month: number,
+  dayOfMonth: number,
+): string {
+  return `${String(year).padStart(4, "0")}-${pad2(month + 1)}-${pad2(dayOfMonth)}`;
+}
+
+export function parseDateKey(dateKey: string): {
+  year: number;
+  month: number;
+  day: number;
+} {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateKey);
+
+  if (!match) {
+    throw new Error(`Invalid date key: ${dateKey}`);
   }
 
-  return years;
+  return {
+    year: Number(match[1]),
+    month: Number(match[2]) - 1,
+    day: Number(match[3]),
+  };
+}
+
+export function getTodayDateKey(now = new Date()): string {
+  return formatDateKey(now.getFullYear(), now.getMonth(), now.getDate());
 }

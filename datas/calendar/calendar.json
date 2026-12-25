@@ -7830,7 +7830,12 @@
         "coreSets": 8
       },
       "tpl_training_content": "背 肩后束 二 / 爬楼机",
-      "tpl_j2eudg": 75.3
+      "tpl_j2eudg": 75.3,
+      "tpl_e54um2": {
+        "carbs": 234.01,
+        "protein": 158.75,
+        "fat": 62.59
+      }
     },
     "2026-12-21": {
       "tpl_training": {
@@ -7854,10 +7859,20 @@
         "coreSets": 4
       },
       "tpl_training_content": "胸 三头 二头 肩中",
-      "tpl_j2eudg": 76.75
+      "tpl_j2eudg": 76.75,
+      "tpl_e54um2": {
+        "carbs": 190.63,
+        "protein": 139.51,
+        "fat": 73.57
+      }
     },
     "2026-12-20": {
-      "tpl_j2eudg": 75.6
+      "tpl_j2eudg": 75.6,
+      "tpl_e54um2": {
+        "carbs": 210.1,
+        "protein": 164.6,
+        "fat": 66.54
+      }
     },
     "2026-12-22": {
       "tpl_training": {
@@ -7881,7 +7896,12 @@
         "coreSets": 4
       },
       "tpl_training_content": "背 肩后",
-      "tpl_j2eudg": 76.1
+      "tpl_j2eudg": 76.1,
+      "tpl_e54um2": {
+        "carbs": 190.63,
+        "protein": 139.51,
+        "fat": 73.57
+      }
     },
     "2026-12-23": {
       "tpl_training": {
@@ -7905,10 +7925,20 @@
         "coreSets": 4
       },
       "tpl_training_content": "臀 腿",
-      "tpl_j2eudg": 75.6
+      "tpl_j2eudg": 75.6,
+      "tpl_e54um2": {
+        "carbs": 190.63,
+        "protein": 139.51,
+        "fat": 73.57
+      }
     },
     "2026-12-24": {
-      "tpl_j2eudg": 75.3
+      "tpl_j2eudg": 75.3,
+      "tpl_e54um2": {
+        "carbs": 190.63,
+        "protein": 139.51,
+        "fat": 73.57
+      }
     },
     "2026-12-25": {
       "tpl_training": {
@@ -7932,7 +7962,12 @@
         "coreSets": 4
       },
       "tpl_training_content": "胸 三头 二头 肩中",
-      "tpl_j2eudg": 75.35
+      "tpl_j2eudg": 75.35,
+      "tpl_e54um2": {
+        "carbs": 190.63,
+        "protein": 139.51,
+        "fat": 73.57
+      }
     }
   },
   "chartTemplates": []

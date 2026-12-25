@@ -13,6 +13,7 @@ type DayCellProps = {
   eventItems: CalendarEventDisplay[];
   layout: DayCellLayout;
   isSelected: boolean;
+  isLastColumn?: boolean;
   onPointerDown: (date: string, event: PointerEvent<HTMLElement>) => void;
   onPointerEnter: (date: string, event: PointerEvent<HTMLElement>) => void;
   onClick: (date: string, event: MouseEvent<HTMLElement>) => void;
@@ -49,6 +50,7 @@ export function DayCell({
   eventItems,
   layout,
   isSelected,
+  isLastColumn = false,
   onPointerDown,
   onPointerEnter,
   onClick,
@@ -87,7 +89,8 @@ export function DayCell({
       onClick={(event) => onClick(day.date, event)}
       onDoubleClick={() => onDoubleClick(day.date)}
       className={cn(
-        "relative flex min-h-0 w-full cursor-pointer select-none flex-col overflow-hidden p-1 text-left transition-colors sm:p-2",
+        "relative flex h-full min-h-0 w-full cursor-pointer select-none flex-col overflow-hidden border-b border-rule p-1 text-left transition-colors sm:p-2",
+        isLastColumn ? "border-r-0" : "border-r",
         "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blueprint",
         isSelected && "outline-1 outline-offset-[-1px] outline-signal",
         isSelected
@@ -112,14 +115,7 @@ export function DayCell({
             {day.dayOfMonth}
           </span>
         ) : (
-          <span
-            className={cn(
-              "font-mono text-sm leading-none tabular-nums sm:text-base",
-              day.inCurrentMonth
-                ? "font-medium text-ink"
-                : "font-normal text-muted-foreground",
-            )}
-          >
+          <span className="font-mono text-sm font-medium leading-none tabular-nums text-ink sm:text-base">
             {day.dayOfMonth}
           </span>
         )}
