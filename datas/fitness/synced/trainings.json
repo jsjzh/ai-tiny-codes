@@ -1,10 +1,10 @@
 {
   "kind": "training",
   "source": "keepstrong",
-  "syncedAt": "2026-12-24T02:57:00.485Z",
+  "syncedAt": "2026-12-25T02:11:00.411Z",
   "range": {
     "from": "20231030",
-    "to": "20261224"
+    "to": "20261225"
   },
   "records": [
     {
@@ -74040,6 +74040,522 @@
                 }
               },
               "reps": "12",
+              "combGroups": []
+            }
+          ],
+          "restSeconds": 10,
+          "weightTag": {},
+          "name": "悬吊抬腿",
+          "actionId": "act_0059b4404f500d1c3b54c7e5",
+          "combActions": []
+        }
+      ]
+    },
+    {
+      "id": "Jp2E3qi0ra",
+      "recordType": "strength",
+      "source": "lianlian",
+      "status": "completed",
+      "createdBy": null,
+      "trainingType": "normal",
+      "dayStr": "20261225",
+      "name": "胸 三头 二头 肩中",
+      "durationSeconds": 2991,
+      "capacity": 4960,
+      "calorie": 374,
+      "avgHeartRate": 129,
+      "statsCount": 54,
+      "statsDistance": 0,
+      "statsCostSeconds": 0,
+      "planId": "qm5rU0",
+      "runningPlanId": "Ds7lGL",
+      "templateId": "6Q5shP",
+      "watchName": "Apple Watch S11",
+      "actions": [
+        {
+          "groups": [
+            {
+              "_id": "9SBl2oDU",
+              "weight": "60",
+              "isDone": true,
+              "doneTs": 1798151777,
+              "hr": {
+                "rst": {
+                  "mx": 128,
+                  "mi": 113
+                },
+                "urst": {
+                  "st": 1798151434,
+                  "mx": 137,
+                  "mi": 79,
+                  "lts": 1798151500,
+                  "hts": 1798151768,
+                  "tst": 1798151636,
+                  "tet": 1798151677
+                }
+              },
+              "realRestSeconds": 65,
+              "reps": "12",
+              "combGroups": []
+            },
+            {
+              "_id": "MRX55KcE",
+              "weight": "80",
+              "isDone": true,
+              "doneTs": 1798152065,
+              "hr": {
+                "rst": {
+                  "mx": 137,
+                  "mi": 101
+                },
+                "urst": {
+                  "st": 1798151842,
+                  "mx": 148,
+                  "mi": 83,
+                  "lts": 1798152003,
+                  "hts": 1798152056
+                }
+              },
+              "realRestSeconds": 65,
+              "reps": "7",
+              "combGroups": []
+            },
+            {
+              "_id": "fJyMasRC",
+              "weight": "80",
+              "isDone": true,
+              "doneTs": 1798152211,
+              "hr": {
+                "rst": {
+                  "mx": 148,
+                  "mi": 121
+                },
+                "urst": {
+                  "st": 1798152130,
+                  "mx": 154,
+                  "mi": 99,
+                  "lts": 1798152142,
+                  "hts": 1798152203
+                }
+              },
+              "realRestSeconds": 65,
+              "reps": "6",
+              "combGroups": []
+            },
+            {
+              "_id": "X9c2BuAX",
+              "weight": "80",
+              "isDone": true,
+              "doneTs": 1798152415,
+              "hr": {
+                "rst": {
+                  "mx": 150,
+                  "mi": 127
+                },
+                "urst": {
+                  "st": 1798152276,
+                  "mx": 156,
+                  "mi": 111,
+                  "lts": 1798152309,
+                  "hts": 1798152407,
+                  "tst": 1798152382
+                }
+              },
+              "realRestSeconds": 65,
+              "reps": "6",
+              "combGroups": []
+            },
+            {
+              "_id": "y4DEE",
+              "weight": "80",
+              "isDone": true,
+              "doneTs": 1798152717,
+              "hr": {
+                "rst": {
+                  "mx": 156,
+                  "mi": 117
+                },
+                "urst": {
+                  "st": 1798152574,
+                  "mx": 156,
+                  "mi": 116,
+                  "lts": 1798152663,
+                  "hts": 1798152713,
+                  "tst": 1798152663
+                }
+              },
+              "realRestSeconds": 65,
+              "reps": "6",
+              "combGroups": []
+            },
+            {
+              "_id": "tkcTj",
+              "weight": "80",
+              "isDone": true,
+              "doneTs": 1798152923,
+              "hr": {
+                "rst": {
+                  "mx": 153,
+                  "mi": 133
+                },
+                "urst": {
+                  "st": 1798152782,
+                  "mx": 154,
+                  "mi": 100,
+                  "lts": 1798152858,
+                  "hts": 1798152916,
+                  "tst": 1798152858
+                }
+              },
+              "realRestSeconds": 65,
+              "reps": "6",
+              "combGroups": []
+            }
+          ],
+          "weightUnit": "kg",
+          "tip": "循环：72.5% 8*5，80% 5*5，85% 3*3，87.5% 2*2",
+          "restSeconds": 65,
+          "weightTag": {},
+          "capacity": 3200,
+          "name": "杠铃卧推",
+          "actionId": "act_7434921ccf4b8cbb4e58e33e",
+          "combActions": []
+        },
+        {
+          "groups": [
+            {
+              "_id": "72Onusq0",
+              "weight": "20",
+              "isDone": true,
+              "doneTs": 1798153184,
+              "hr": {
+                "rst": {
+                  "mx": 157,
+                  "mi": 132
+                },
+                "urst": {
+                  "st": 1798153029,
+                  "mx": 159,
+                  "mi": 120,
+                  "lts": 1798153092,
+                  "hts": 1798153180,
+                  "tst": 1798153092,
+                  "tet": 1798153146
+                }
+              },
+              "realRestSeconds": 50,
+              "reps": "10",
+              "combGroups": []
+            },
+            {
+              "_id": "OEFPyYGZ",
+              "weight": "20",
+              "isDone": true,
+              "doneTs": 1798153345,
+              "hr": {
+                "rst": {
+                  "mx": 153,
+                  "mi": 135
+                },
+                "urst": {
+                  "st": 1798153234,
+                  "mx": 155,
+                  "mi": 115,
+                  "lts": 1798153267,
+                  "hts": 1798153340,
+                  "tst": 1798153267
+                }
+              },
+              "realRestSeconds": 50,
+              "reps": "10",
+              "combGroups": []
+            },
+            {
+              "_id": "aMotzUhi",
+              "weight": "20",
+              "isDone": true,
+              "doneTs": 1798153503,
+              "hr": {
+                "rst": {
+                  "mx": 159,
+                  "mi": 134
+                },
+                "urst": {
+                  "st": 1798153395,
+                  "mx": 157,
+                  "mi": 122,
+                  "lts": 1798153448,
+                  "hts": 1798153497,
+                  "tst": 1798153448
+                }
+              },
+              "realRestSeconds": 50,
+              "reps": "10",
+              "combGroups": []
+            },
+            {
+              "_id": "x9tyTsL9",
+              "weight": "20",
+              "isDone": true,
+              "doneTs": 1798153679,
+              "hr": {
+                "rst": {
+                  "mx": 157,
+                  "mi": 137
+                },
+                "urst": {
+                  "st": 1798153553,
+                  "mx": 158,
+                  "mi": 121,
+                  "lts": 1798153611,
+                  "hts": 1798153671,
+                  "tst": 1798153611
+                }
+              },
+              "realRestSeconds": 50,
+              "reps": "10",
+              "combGroups": []
+            }
+          ],
+          "weightUnit": "kg",
+          "restSeconds": 50,
+          "weightTag": {},
+          "capacity": 800,
+          "name": "上斜哑铃推胸",
+          "actionId": "act_5891765ab5ace67fef063246",
+          "combActions": []
+        },
+        {
+          "groups": [
+            {
+              "_id": "sdxsqjne",
+              "weight": "30",
+              "reps": "15",
+              "combGroups": []
+            },
+            {
+              "_id": "Sd5bxTbr",
+              "weight": "30",
+              "reps": "15",
+              "combGroups": []
+            },
+            {
+              "_id": "wrj3is72",
+              "weight": "30",
+              "reps": "15",
+              "combGroups": []
+            }
+          ],
+          "weightUnit": "kg",
+          "restSeconds": 60,
+          "weightTag": {},
+          "capacity": 0,
+          "name": "绳索下压",
+          "actionId": "act_8c8b4741f7637ba1463db063",
+          "combActions": []
+        },
+        {
+          "groups": [
+            {
+              "_id": "tYxV1",
+              "weight": "15",
+              "isDone": true,
+              "doneTs": 1798153877,
+              "hr": {
+                "urst": {
+                  "st": 1798153729,
+                  "mx": 159,
+                  "mi": 122,
+                  "lts": 1798153768,
+                  "hts": 1798153864,
+                  "tst": 1798153768
+                }
+              },
+              "realRestSeconds": 1,
+              "reps": "12",
+              "combGroups": []
+            },
+            {
+              "_id": "uifbC",
+              "weight": "15",
+              "isDone": true,
+              "doneTs": 1798154077,
+              "hr": {
+                "rst": {
+                  "mx": 158,
+                  "mi": 140
+                },
+                "urst": {
+                  "st": 1798154072,
+                  "mx": 156,
+                  "mi": 156,
+                  "lts": 1798154077,
+                  "hts": 1798154077
+                }
+              },
+              "realRestSeconds": 50,
+              "reps": "12",
+              "combGroups": []
+            },
+            {
+              "_id": "hcfs8",
+              "weight": "15",
+              "isDone": true,
+              "doneTs": 1798154307,
+              "hr": {
+                "urst": {
+                  "st": 1798154127,
+                  "mx": 163,
+                  "mi": 127,
+                  "lts": 1798154168,
+                  "hts": 1798154295
+                }
+              },
+              "realRestSeconds": 1,
+              "reps": "12",
+              "combGroups": []
+            }
+          ],
+          "weightUnit": "kg",
+          "restSeconds": 50,
+          "weightTag": {},
+          "capacity": 540,
+          "name": "垂式哑铃弯举",
+          "actionId": "act_0077eeabe6a61b488b747c95",
+          "combActions": []
+        },
+        {
+          "groups": [
+            {
+              "_id": "sbwhueZs",
+              "weight": "10",
+              "isDone": true,
+              "doneTs": 1798153885,
+              "hr": {
+                "rst": {
+                  "mx": 149,
+                  "mi": 131
+                },
+                "urst": {
+                  "st": 1798153878,
+                  "mx": 156,
+                  "mi": 156,
+                  "lts": 1798153882,
+                  "hts": 1798153882
+                }
+              },
+              "realRestSeconds": 55,
+              "reps": "15",
+              "combGroups": []
+            },
+            {
+              "_id": "lrmQnIHm",
+              "weight": "10",
+              "isDone": true,
+              "doneTs": 1798154067,
+              "hr": {
+                "urst": {
+                  "st": 1798153940,
+                  "mx": 159,
+                  "mi": 119,
+                  "lts": 1798153984,
+                  "hts": 1798154065
+                }
+              },
+              "realRestSeconds": 5,
+              "reps": "15",
+              "combGroups": []
+            },
+            {
+              "_id": "MGgQv8iR",
+              "weight": "10",
+              "isDone": true,
+              "doneTs": 1798154310,
+              "hr": {
+                "urst": {
+                  "st": 1798154308
+                }
+              },
+              "realRestSeconds": 2,
+              "reps": "12",
+              "combGroups": []
+            }
+          ],
+          "weightUnit": "kg",
+          "restSeconds": 55,
+          "weightTag": {},
+          "capacity": 420,
+          "name": "哑铃侧平举",
+          "actionId": "act_e1a3e3f74161d74677e5ac9b",
+          "combActions": []
+        },
+        {
+          "groups": [
+            {
+              "_id": "yNeEYL9s",
+              "weight": "",
+              "isDone": true,
+              "doneTs": 1798152570,
+              "hr": {
+                "urst": {
+                  "st": 1798152480,
+                  "mx": 154,
+                  "mi": 118,
+                  "lts": 1798152507,
+                  "hts": 1798152561
+                }
+              },
+              "realRestSeconds": 1,
+              "reps": "12",
+              "combGroups": []
+            },
+            {
+              "_id": "E9L40LdH",
+              "weight": "",
+              "isDone": true,
+              "doneTs": 1798152573,
+              "hr": {
+                "urst": {
+                  "st": 1798152571
+                }
+              },
+              "realRestSeconds": 1,
+              "reps": "15",
+              "combGroups": []
+            },
+            {
+              "_id": "Zuwmh9ZM",
+              "weight": "",
+              "isDone": true,
+              "doneTs": 1798153028,
+              "hr": {
+                "urst": {
+                  "st": 1798152988,
+                  "mx": 152,
+                  "mi": 127,
+                  "lts": 1798153007,
+                  "hts": 1798153026
+                }
+              },
+              "realRestSeconds": 1,
+              "reps": "12",
+              "combGroups": []
+            },
+            {
+              "_id": "sNZPIsbE",
+              "weight": "",
+              "isDone": true,
+              "doneTs": 1798154422,
+              "hr": {
+                "urst": {
+                  "st": 1798154312,
+                  "mx": 160,
+                  "mi": 136,
+                  "lts": 1798154373,
+                  "hts": 1798154312
+                }
+              },
+              "reps": "15",
               "combGroups": []
             }
           ],
