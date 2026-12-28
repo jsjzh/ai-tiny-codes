@@ -103,7 +103,7 @@ export class KeepStrongClient {
       const obj = (payload && typeof payload === "object" ? payload : {}) as Record<string, unknown>;
       if (response.status === 426 && obj.skillUpdateRequired === true && attempt < 1) {
         const skillUrl = typeof obj.skillUrl === "string" ? obj.skillUrl : undefined;
-        if (await this.refreshSkillVersion(skillUrl)) {
+        if (await this.refreshSkillVersion(skillUrl, obj)) {
           return this.request<T>(method, path, opts, attempt + 1);
         }
       }
@@ -114,21 +114,33 @@ export class KeepStrongClient {
     return payload as T;
   }
 
-  /** 拉取 skill 文档并更新本地版本号（用于 426 自动恢复） */
-  private async refreshSkillVersion(skillUrl?: string): Promise<boolean> {
+  /**
+   * 拉取 skill 文档并更新本地版本号（用于 426 自动恢复）。
+   * skill 文档接口限流（1 次/分钟）拿不到时，退而用 426 响应里自带的 latestVersion。
+   */
+  private async refreshSkillVersion(
+    skillUrl?: string,
+    payload?: Record<string, unknown>
+  ): Promise<boolean> {
     try {
       const url = skillUrl || `${this.options.baseUrl}/api/v1/ai/skill`;
       const res = await fetch(url, {
         headers: { Authorization: `Bearer ${this.options.apiKey}` },
       });
-      if (!res.ok) return false;
-      const doc = (await res.json()) as { version?: unknown };
-      if (typeof doc.version === "string" && doc.version) {
-        this.skillVersion = doc.version;
-        return true;
+      if (res.ok) {
+        const doc = (await res.json()) as { version?: unknown };
+        if (typeof doc.version === "string" && doc.version) {
+          this.skillVersion = doc.version;
+          return true;
+        }
       }
     } catch {
-      // 忽略，走原错误
+      // 忽略，走下面的兜底
+    }
+    const latest = payload?.latestVersion;
+    if (typeof latest === "string" && latest) {
+      this.skillVersion = latest;
+      return true;
     }
     return false;
   }

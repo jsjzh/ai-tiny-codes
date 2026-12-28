@@ -9,7 +9,7 @@ Vite + React + TS + Tailwind v4 + shadcn。当前完成**双向无限月份时�
 - `pnpm calendar:dev`：开发服务器，端口 5174，同时挂载 `/api/calendar` 和 `/api/charts`。
 - `pnpm calendar:build`：`tsc --noEmit` + Vite 构建。
 - `pnpm calendar:test`：Vitest，跑日期网格、时间流定位/吸附/虚拟窗口、日期区间、事件 CRUD、布局计算、数据规范化、块规则、图表数据工具、练练发布。
-- `pnpm calendar:sync`：全量拉练练体重/训练后发布到日历；`calendar:sync:dry` 预演。
+- `pnpm calendar:sync`：拉练练体重/训练（默认近 30 天增量）后发布到日历；`calendar:sync:all` 全量近 3 年；`calendar:sync:dry` 预演。
 - 根 `pnpm typecheck` 会递归执行本包 `tsc --noEmit`。
 
 ## 约束

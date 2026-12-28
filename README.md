@@ -37,7 +37,7 @@ pnpm install
 | `pnpm fitness:sync` | 从练练健身拉取体重/训练写入 `datas/fitness/synced`（默认体重、近 1 年；`--only`/`--days`/`--all`/`--from`/`--to`/`--dry-run`） |
 | `pnpm fitness:test` | 运行 fitness 单测（同步、晨报旅程与数据层） |
 | `pnpm fitness:dashboard` | 生成网页大盘 `datas/fitness/dashboard/index.html`（单页两 Tab：体重大盘 / 打卡复盘；深色切换、CSV 导出） |
-| `pnpm update` | 一键刷新：`calendar:sync` + `fitness:dashboard`（体重、训练一并拉取并发布到日历） |
+| `pnpm update` | 一键刷新：`calendar:sync` + `fitness:dashboard`（增量拉取近 30 天的体重/训练并发布到日历） |
 | `pnpm money:calculate` | 攒钱计划计算器 |
 | `pnpm commute:compare` | 通勤方式年花费对比（改 `packages/commute/entry/commute.ts` 顶部配置） |
 | `pnpm keepstrong:probe` | 练练健身 API 连通性探测（读取根 `.env.local` / `.env`） |
@@ -45,7 +45,8 @@ pnpm install
 | `pnpm calendar:build` | 构建日历静态产物 |
 | `pnpm calendar:preview` | 预览日历构建产物 |
 | `pnpm calendar:test` | 运行日历、事件、图表数据、块规则、导入与练练发布单测 |
-| `pnpm calendar:sync` | 全量拉取练练体重/训练并发布到日历（`calendar:sync:dry` 预演） |
+| `pnpm calendar:sync` | 增量拉取练练体重/训练（近 30 天）并发布到日历（`calendar:sync:dry` 预演） |
+| `pnpm calendar:sync:all` | 全量拉取练练体重/训练（近 3 年）并发布到日历（约 16 个请求，受接口限流影响要等 ~1 分钟） |
 | `pnpm typecheck` | 对所有 workspace 包执行类型检查 |
 
 也可以进入某个包直接跑，例如：

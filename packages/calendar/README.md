@@ -13,7 +13,7 @@ pnpm calendar:preview
 pnpm calendar:test
 ```
 
-根命令 `pnpm calendar:sync`：全量拉取练练体重/训练并发布到日历。
+根命令 `pnpm calendar:sync`：拉取练练体重/训练（默认近 30 天增量）并发布到日历；`pnpm calendar:sync:all` 全量（近 3 年）。
 
 ## 月历与时间流
 
@@ -49,7 +49,7 @@ pnpm calendar:test
 
 ## 练练健身同步
 
-- `pnpm calendar:sync` = `pnpm fitness:sync --only all --all` + 日历发布；`pnpm calendar:sync:dry` 预演。需要根 `.env.local` 或 `.env` 的 `KEEPSTRONG_API_KEY`。
+- `pnpm calendar:sync` = `pnpm fitness:sync --only all --days 30` + 日历发布（日常增量，2 个请求）；`pnpm calendar:sync:all` = `--all` 全量（近 3 年，十几页请求，会触发接口限流等 ~1 分钟）；`pnpm calendar:sync:dry` 预演。需要根 `.env.local` 或 `.env` 的 `KEEPSTRONG_API_KEY`。
 - 原始训练记录存 `datas/fitness/synced/trainings.json`（324 条，含动作/组/次数/重量/容量/有氧统计）；体重存 `weights.json`。
 - 日历发布只写固定模板 `训练` / `训练内容`，不动用户自建模板；同步窗口内以练练为准，窗口外保留。
 - `训练` 字段：训练次数、时长、消耗、总容量、总组数、总次数、距离，以及胸/背/臀腿/肩/手臂容量和六部位组数；同日多条训练聚合，日历默认只显示时长。
