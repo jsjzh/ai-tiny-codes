@@ -1,10 +1,10 @@
 {
   "kind": "training",
   "source": "keepstrong",
-  "syncedAt": "2026-12-25T02:11:00.411Z",
+  "syncedAt": "2026-12-28T01:27:40.754Z",
   "range": {
     "from": "20231030",
-    "to": "20261225"
+    "to": "20261228"
   },
   "records": [
     {
@@ -74563,6 +74563,47 @@
           "weightTag": {},
           "name": "悬吊抬腿",
           "actionId": "act_0059b4404f500d1c3b54c7e5",
+          "combActions": []
+        }
+      ]
+    },
+    {
+      "id": "template:ZsTCD0Dxuc",
+      "recordType": "strength",
+      "source": "lianlian",
+      "status": "completed",
+      "createdBy": null,
+      "trainingType": "template",
+      "dayStr": "20261226",
+      "name": "游泳",
+      "durationSeconds": 3002,
+      "capacity": 0,
+      "calorie": 269,
+      "avgHeartRate": 0,
+      "statsCount": 0,
+      "statsDistance": 1.5,
+      "statsCostSeconds": 3000,
+      "planId": "",
+      "runningPlanId": "template:ZyeFve",
+      "templateId": "hDSHWi",
+      "watchName": "",
+      "actions": [
+        {
+          "groups": [
+            {
+              "_id": "LzeWc",
+              "weight": "",
+              "isDone": true,
+              "realRestSeconds": 1,
+              "distance": "1.5",
+              "time": "50:00",
+              "reps": "",
+              "combGroups": []
+            }
+          ],
+          "restSeconds": 60,
+          "name": "游泳",
+          "actionId": "act_3186594f61167faa90f0f2b2",
           "combActions": []
         }
       ]
