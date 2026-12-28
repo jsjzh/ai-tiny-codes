@@ -7991,10 +7991,20 @@
         "coreSets": 0
       },
       "tpl_training_content": "游泳",
-      "tpl_j2eudg": 75.55
+      "tpl_j2eudg": 75.55,
+      "tpl_e54um2": {
+        "carbs": 227.41,
+        "protein": 154.65,
+        "fat": 61.99
+      }
     },
     "2026-12-27": {
-      "tpl_j2eudg": 75.55
+      "tpl_j2eudg": 75.55,
+      "tpl_e54um2": {
+        "carbs": 191.8,
+        "protein": 142.6,
+        "fat": 63.57
+      }
     },
     "2026-12-28": {
       "tpl_j2eudg": 75.7,
@@ -8018,7 +8028,33 @@
         "armsSets": 6,
         "coreSets": 4
       },
-      "tpl_training_content": "胸 三头 二头 肩中"
+      "tpl_training_content": "胸 三头 二头 肩中",
+      "tpl_e54um2": {
+        "carbs": 205.52,
+        "protein": 150.82,
+        "fat": 66.28
+      }
+    },
+    "2026-12-29": {
+      "tpl_e54um2": {
+        "carbs": 205.52,
+        "protein": 150.82,
+        "fat": 66.28
+      }
+    },
+    "2026-12-30": {
+      "tpl_e54um2": {
+        "carbs": 205.52,
+        "protein": 150.82,
+        "fat": 66.28
+      }
+    },
+    "2026-12-31": {
+      "tpl_e54um2": {
+        "carbs": 205.52,
+        "protein": 150.82,
+        "fat": 66.28
+      }
     }
   },
   "chartTemplates": []
