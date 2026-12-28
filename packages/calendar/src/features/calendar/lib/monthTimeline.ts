@@ -82,10 +82,16 @@ export function getTimelineMetrics(
   const width = Math.max(1, Math.floor(viewportWidth));
   const height = Math.max(1, Math.floor(viewportHeight));
   const isDesktop = width >= 640;
-  const minRowHeight = isDesktop ? 88 : 72;
-  const maxRowHeight = isDesktop ? 120 : 96;
+  // 桌面按视口 1/5 取行高并夹在 112–148px：含多字段事项的日期会转单列，
+  // 行高太矮时「训练 / 训练内容」会被挤进 +N。1440×900 可放 4 行，1080p 放 5 行。
+  const minRowHeight = isDesktop ? 112 : 72;
+  const maxRowHeight = isDesktop ? 148 : 96;
+  const rowsPerViewport = isDesktop ? 5 : 6;
   const rowHeight = Math.round(
-    Math.max(minRowHeight, Math.min(maxRowHeight, height / 6)),
+    Math.max(
+      minRowHeight,
+      Math.min(maxRowHeight, height / rowsPerViewport),
+    ),
   );
 
   return {

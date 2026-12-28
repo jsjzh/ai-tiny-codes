@@ -40,10 +40,12 @@ describe("month timeline conversions and metrics", () => {
 
   it("按视口确定行高，并为窗口保留少量缓冲月份", () => {
     expect(getTimelineMetrics(320, 540).rowHeight).toBe(90);
-    expect(getTimelineMetrics(1024, 540).rowHeight).toBe(90);
-    expect(getTimelineMetrics(1024, 900).rowHeight).toBe(120);
+    expect(getTimelineMetrics(1024, 540).rowHeight).toBe(112);
+    expect(getTimelineMetrics(1024, 900).rowHeight).toBe(148);
+    expect(getTimelineMetrics(1440, 654).rowHeight).toBe(131);
+    expect(metrics.rowHeight).toBe(120);
     expect(metrics.separatorHeight).toBe(36);
-    expect(getTimelineWindowSize(metrics)).toBe(8);
+    expect(getTimelineWindowSize(metrics)).toBe(7);
     expect(getTimelineWindowSize(getTimelineMetrics(1024, 8000))).toBe(14);
   });
 
@@ -65,19 +67,19 @@ describe("month heights, offsets and locations", () => {
   const timelineWindow = { startIndex: october, count: 4 };
 
   it("5 周和 6 周月份有确定高度", () => {
-    expect(getMonthHeight(october, metrics)).toBe(36 + 5 * 100);
-    expect(getMonthHeight(august, metrics)).toBe(36 + 6 * 100);
+    expect(getMonthHeight(october, metrics)).toBe(36 + 5 * 120);
+    expect(getMonthHeight(august, metrics)).toBe(36 + 6 * 120);
   });
 
   it("计算窗口累计偏移并反查月份", () => {
     expect(getMonthStartOffset(timelineWindow, october, metrics)).toBe(0);
-    expect(getMonthStartOffset(timelineWindow, november, metrics)).toBe(536);
-    expect(getMonthStartOffset(timelineWindow, december, metrics)).toBe(1072);
-    expect(getMonthStartOffset(timelineWindow, january, metrics)).toBe(1608);
-    expect(getWindowHeight(timelineWindow, metrics)).toBe(2244);
-    expect(getMonthIndexAtOffset(timelineWindow, 535, metrics)).toBe(october);
-    expect(getMonthIndexAtOffset(timelineWindow, 536, metrics)).toBe(november);
-    expect(getMonthIndexAtOffset(timelineWindow, 600, metrics)).toBe(november);
+    expect(getMonthStartOffset(timelineWindow, november, metrics)).toBe(636);
+    expect(getMonthStartOffset(timelineWindow, december, metrics)).toBe(1272);
+    expect(getMonthStartOffset(timelineWindow, january, metrics)).toBe(1908);
+    expect(getWindowHeight(timelineWindow, metrics)).toBe(2664);
+    expect(getMonthIndexAtOffset(timelineWindow, 635, metrics)).toBe(october);
+    expect(getMonthIndexAtOffset(timelineWindow, 636, metrics)).toBe(november);
+    expect(getMonthIndexAtOffset(timelineWindow, 700, metrics)).toBe(november);
     expect(getMonthIndexAtOffset(timelineWindow, 2000, metrics)).toBe(january);
   });
 
@@ -86,7 +88,10 @@ describe("month heights, offsets and locations", () => {
     const monthOffset = getMonthStartOffset(finalWindow, MAX_MONTH_INDEX, metrics);
 
     expect(getTimelineTailSpacer(metrics)).toBe(
-      metrics.viewportHeight - getMonthHeight(MAX_MONTH_INDEX, metrics),
+      Math.max(
+        0,
+        metrics.viewportHeight - getMonthHeight(MAX_MONTH_INDEX, metrics),
+      ),
     );
     expect(getTimelineScrollHeight(finalWindow, metrics)).toBe(
       getWindowHeight(finalWindow, metrics) + getTimelineTailSpacer(metrics),
@@ -107,8 +112,8 @@ describe("month heights, offsets and locations", () => {
     );
 
     expect(row?.rowIndex).toBe(4);
-    expect(row?.rowTop).toBe(36 + 4 * 100);
-    expect(scrollTop).toBe(436 + 50 - 200);
+    expect(row?.rowTop).toBe(36 + 4 * 120);
+    expect(scrollTop).toBe(516 + 60 - 200);
   });
 
   it("空白补齐行不产生无效日期锚点", () => {
@@ -116,7 +121,7 @@ describe("month heights, offsets and locations", () => {
     const window = { startIndex: february, count: 1 };
     const anchor = getVisibleAnchor(
       window,
-      getMonthStartOffset(window, february, metrics)! + 36 + 4 * 100 + 12,
+      getMonthStartOffset(window, february, metrics)! + 36 + 4 * 120 + 12,
       metrics,
     );
 
@@ -124,8 +129,8 @@ describe("month heights, offsets and locations", () => {
   });
 
   it("顶部阅读位置与顶部可见日期分别计算", () => {
-    expect(getReadingMonthIndex(timelineWindow, 446, metrics)).toBe(november);
-    expect(getVisibleAnchor(timelineWindow, 446, metrics).date).toBe(
+    expect(getReadingMonthIndex(timelineWindow, 526, metrics)).toBe(november);
+    expect(getVisibleAnchor(timelineWindow, 526, metrics).date).toBe(
       "2026-10-25",
     );
   });
@@ -140,16 +145,16 @@ describe("snap boundaries", () => {
     expect(findSnapTarget(timelineWindow, 0, metrics)).toBeNull();
     expect(findSnapTarget(timelineWindow, 450, metrics)).toBeNull();
 
-    const fromAbove = findSnapTarget(timelineWindow, 500, metrics);
+    const fromAbove = findSnapTarget(timelineWindow, 600, metrics);
     expect(fromAbove).toMatchObject({
       monthIndex: november,
-      scrollTop: 536,
+      scrollTop: 636,
     });
 
-    const fromBelow = findSnapTarget(timelineWindow, 560, metrics);
+    const fromBelow = findSnapTarget(timelineWindow, 660, metrics);
     expect(fromBelow).toMatchObject({
       monthIndex: november,
-      scrollTop: 536,
+      scrollTop: 636,
     });
   });
 
@@ -157,14 +162,17 @@ describe("snap boundaries", () => {
     const compactMetrics = getTimelineMetrics(1024, 400);
 
     expect(compactMetrics.viewportHeight * 0.08).toBe(32);
-    expect(findSnapTarget(timelineWindow, 440, compactMetrics)).toBeNull();
-    expect(findSnapTarget(timelineWindow, 450, compactMetrics)?.monthIndex).toBe(
+    expect(findSnapTarget(timelineWindow, 560, compactMetrics)).toBeNull();
+    expect(findSnapTarget(timelineWindow, 580, compactMetrics)?.monthIndex).toBe(
       november,
     );
   });
 
   it("已经位于月份开头或时间线边界时不重复吸附", () => {
-    expect(findSnapTarget(timelineWindow, 536, metrics)).toBeNull();
+    expect(findSnapTarget(timelineWindow, 636, metrics)).toBeNull();
+
+    const firstWindow = { startIndex: MIN_MONTH_INDEX, count: 3 };
+    expect(findSnapTarget(firstWindow, 0, metrics)).toBeNull();
 
     const finalWindow = { startIndex: MAX_MONTH_INDEX - 2, count: 3 };
     const maxScrollTop =
@@ -173,7 +181,13 @@ describe("snap boundaries", () => {
     expect(
       getMonthIndexAtOffset(finalWindow, maxScrollTop, metrics),
     ).toBe(MAX_MONTH_INDEX);
-    expect(findSnapTarget(finalWindow, maxScrollTop, metrics)).toBeNull();
+    expect(
+      findSnapTarget(
+        finalWindow,
+        getMonthStartOffset(finalWindow, MAX_MONTH_INDEX, metrics)!,
+        metrics,
+      ),
+    ).toBeNull();
   });
 });
 
@@ -183,7 +197,7 @@ describe("virtual window rebasing and restoration", () => {
   const initialWindow = { startIndex: october, count };
 
   it("接近窗口顶部时向前换基准且画面锚点不变", () => {
-    const scrollTop = 536 + 20;
+    const scrollTop = 636 + 20;
     const anchor = getVisibleAnchor(initialWindow, scrollTop, metrics);
     const rebased = rebaseTimelineWindow(initialWindow, scrollTop, metrics);
 
@@ -220,7 +234,7 @@ describe("virtual window rebasing and restoration", () => {
 
   it("换基准时保留轻微滚动后的已聚焦月份", () => {
     const july = monthViewToIndex({ year: 2026, month: 6 });
-    const scrollTop = 536 + 20;
+    const scrollTop = 636 + 20;
     const rebased = rebaseTimelineWindow(
       initialWindow,
       scrollTop,
@@ -235,7 +249,7 @@ describe("virtual window rebasing and restoration", () => {
   });
 
   it("窗口或行高变化后恢复到同一可见日期及视口偏移", () => {
-    const scrollTop = 536 + 145;
+    const scrollTop = 636 + 36 + 120 + 9;
     const anchor = getVisibleAnchor(initialWindow, scrollTop, metrics);
     const newMetrics = getTimelineMetrics(390, 480);
     const restored = restoreTimelineWindowForAnchor(anchor, newMetrics);

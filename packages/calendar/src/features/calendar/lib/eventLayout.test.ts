@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { getDayCellLayout } from "./eventLayout";
+import { getTimelineMetrics } from "./monthTimeline";
 
 describe("getDayCellLayout", () => {
   it("1440x900 下两列各 4 条", () => {
@@ -41,5 +42,15 @@ describe("getDayCellLayout", () => {
       rows: 3,
       maxVisible: 3,
     });
+  });
+
+  it("时间流桌面行高：小窗 3 行、1440x900 4 行、1080p 5 行", () => {
+    const small = getTimelineMetrics(1440, 534);
+    const laptop = getTimelineMetrics(1440, 654);
+    const fullHd = getTimelineMetrics(1920, 834);
+
+    expect(getDayCellLayout(1440 / 7, small.rowHeight, true).rows).toBe(3);
+    expect(getDayCellLayout(1440 / 7, laptop.rowHeight, true).rows).toBe(4);
+    expect(getDayCellLayout(1920 / 7, fullHd.rowHeight, true).rows).toBe(5);
   });
 });
