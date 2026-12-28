@@ -60,6 +60,29 @@
       },
       "completedAt": "2026-12-25T02:11:07.451Z",
       "updatedAt": "2026-12-25T02:11:07.451Z"
+    },
+    {
+      "id": "cut:2026-08-01:96.8:75:2026-12-28",
+      "journeyId": "cut:2026-08-01:96.8:75",
+      "date": "2026-12-28",
+      "facts": {
+        "weightKg": 75.7,
+        "ma7": 75.59,
+        "deltaKg": -0.15,
+        "trendKgPerWeek": 0.74,
+        "targetDistanceKg": 0.59,
+        "baselineDeltaKg": null,
+        "progressPct": 97.29
+      },
+      "verdict": {
+        "key": "cut-overdue",
+        "title": "已经超过计划日",
+        "summary": "近 14 天约每周下降 0.74 kg，当前 7 日均线还差 0.59 kg。",
+        "action": "先看持续趋势与执行情况，不为今天的一次读数调整方案。",
+        "tone": "attention"
+      },
+      "completedAt": "2026-12-28T01:29:57.368Z",
+      "updatedAt": "2026-12-28T01:29:57.368Z"
     }
   ]
 }
