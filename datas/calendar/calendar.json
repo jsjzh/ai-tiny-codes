@@ -8098,7 +8098,8 @@
         "carbs": 205.52,
         "protein": 150.82,
         "fat": 66.28
-      }
+      },
+      "tpl_j2eudg": 75
     }
   },
   "chartTemplates": []
